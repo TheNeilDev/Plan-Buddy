@@ -37,16 +37,16 @@ export interface TaskRow {
 }
 
 const PRIORITY_STYLES: Record<string, string> = {
-  URGENT: "bg-red-500/15 text-red-300 border-red-500/30",
-  HIGH: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  MEDIUM: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  LOW: "bg-zinc-800 text-zinc-300 border-zinc-700",
+  URGENT: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30",
+  HIGH: "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30",
+  MEDIUM: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30",
+  LOW: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  DONE: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  IN_PROGRESS: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
-  TODO: "bg-zinc-800 text-zinc-300 border-zinc-700",
+  DONE: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30",
+  IN_PROGRESS: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30",
+  TODO: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
 };
 
 export function TasksTable({ data }: { data: TaskRow[] }) {
@@ -73,7 +73,7 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
           <Button
             variant="ghost"
             size="sm"
-            className="-ml-3 h-8 text-zinc-300"
+            className="-ml-3 h-8 text-foreground"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Task
@@ -82,19 +82,19 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
         ),
         cell: ({ row }) => (
           <div className="space-y-0.5 max-w-md">
-            <p className="font-medium text-zinc-100">{row.original.title}</p>
+            <p className="font-medium text-foreground">{row.original.title}</p>
             {row.original.description && (
-              <p className="text-xs text-zinc-400 line-clamp-1">
+              <p className="text-xs text-muted-foreground line-clamp-1">
                 {row.original.description}
               </p>
             )}
-            <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] text-zinc-500">
+            <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] text-muted-foreground">
               {row.original.goalTitle && (
                 <span>Goal: {row.original.goalTitle}</span>
               )}
               {row.original.locationName && (
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3 w-3" />
+                  <MapPin className="h-3 w-3 text-orange-500 dark:text-orange-400" />
                   {row.original.locationName}
                 </span>
               )}
@@ -106,7 +106,7 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
         accessorKey: "mode",
         header: "Mode",
         cell: ({ row }) => (
-          <Badge variant="outline" className="border-zinc-700 text-zinc-300">
+          <Badge variant="outline" className="border-border bg-muted/50 text-foreground">
             {row.original.mode}
           </Badge>
         ),
@@ -140,12 +140,12 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
         header: "Estimate",
         cell: ({ row }) =>
           row.original.estimatedDurationMinutes ? (
-            <span className="inline-flex items-center gap-1 text-xs text-zinc-300">
-              <Clock className="h-3.5 w-3.5 text-zinc-500" />
+            <span className="inline-flex items-center gap-1 text-xs text-foreground">
+              <Clock className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
               {row.original.estimatedDurationMinutes}m
             </span>
           ) : (
-            <span className="text-xs text-zinc-500">—</span>
+            <span className="text-xs text-muted-foreground">—</span>
           ),
       },
     ],
@@ -169,7 +169,7 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
           placeholder="Filter tasks or goals..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="max-w-xs bg-zinc-900 border-zinc-800"
+          className="max-w-xs bg-card border-border"
         />
         <div className="flex items-center gap-1.5">
           {["ALL", "GENERAL", "WORK", "STUDY"].map((mode) => (
@@ -179,8 +179,8 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
               variant={modeFilter === mode ? "default" : "outline"}
               className={
                 modeFilter === mode
-                  ? ""
-                  : "border-zinc-800 bg-zinc-900 text-zinc-400"
+                  ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                  : "border-border bg-card text-muted-foreground hover:bg-muted"
               }
               onClick={() => setModeFilter(mode)}
             >
@@ -190,13 +190,13 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
         </div>
       </div>
 
-      <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+      <div className="rounded-lg border border-border bg-card overflow-hidden shadow-xs">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="border-zinc-800">
+              <TableRow key={headerGroup.id} className="border-border bg-muted/40">
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="text-zinc-400">
+                  <TableHead key={header.id} className="text-muted-foreground">
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -213,7 +213,7 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className="border-zinc-800/80 hover:bg-zinc-900/80"
+                  className="border-border/60 hover:bg-muted/40"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
@@ -229,7 +229,7 @@ export function TasksTable({ data }: { data: TaskRow[] }) {
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-24 text-center text-zinc-500"
+                  className="h-24 text-center text-muted-foreground"
                 >
                   No tasks match your filter.
                 </TableCell>

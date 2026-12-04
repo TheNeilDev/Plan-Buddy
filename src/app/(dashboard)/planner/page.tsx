@@ -60,7 +60,7 @@ export default function PlannerPage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">Loading smart planner...</div>
+        <div className="text-sm text-muted-foreground py-8">Loading smart planner...</div>
       }
     >
       <PlannerContent />

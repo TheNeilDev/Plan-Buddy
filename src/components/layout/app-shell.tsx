@@ -4,7 +4,8 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { Menu, Sparkles, LogOut, ChevronLeft, ChevronRight } from "lucide-react";
+import { Menu, LogOut, ChevronLeft, ChevronRight } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CommandBar } from "./command-bar";
 import { QuickCreateModal, type QuickCreateTab } from "./quick-create-modal";
 import { NotificationBell } from "./notification-bell";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface AppShellProps {
   user: {
@@ -66,13 +68,13 @@ export function AppShell({ user, children }: AppShellProps) {
               onClick={() => isMobile && setMobileOpen(false)}
               title={collapsed && !isMobile ? item.title : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                "flex items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-zinc-800 text-zinc-50 shadow-sm"
-                  : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
+                  ? cn(item.activeBg, "shadow-2xs")
+                  : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100"
               )}
             >
-              <Icon className="h-4 w-4 shrink-0" />
+              <Icon className={cn("h-4 w-4 shrink-0", item.iconColor)} />
               {(!collapsed || isMobile) && (
                 <span className="truncate">{item.title}</span>
               )}
@@ -84,30 +86,22 @@ export function AppShell({ user, children }: AppShellProps) {
   }
 
   return (
-    <div className="min-h-screen flex bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex bg-background text-foreground">
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden md:flex flex-col border-r border-zinc-800/80 bg-zinc-950/95 transition-all duration-200 shrink-0",
+          "hidden md:flex flex-col border-r border-border bg-sidebar text-sidebar-foreground transition-all duration-200 shrink-0",
           collapsed ? "w-16" : "w-64"
         )}
       >
-        <div className="h-14 flex items-center justify-between px-3 border-b border-zinc-800/80">
-          <Link href="/" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="h-8 w-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
-              <Sparkles className="h-4 w-4 text-zinc-100" />
-            </div>
-            {!collapsed && (
-              <div className="leading-tight truncate">
-                <p className="text-sm font-semibold text-zinc-100">PlanBuddy</p>
-                <p className="text-[11px] text-zinc-500">Life OS</p>
-              </div>
-            )}
+        <div className="h-14 flex items-center justify-between px-3 border-b border-border">
+          <Link href="/" className="overflow-hidden">
+            <BrandLogo variant="sidebar" collapsed={collapsed} />
           </Link>
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 text-zinc-400 hover:text-zinc-100"
+            className="h-7 w-7 text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800"
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
@@ -121,19 +115,19 @@ export function AppShell({ user, children }: AppShellProps) {
 
         {renderNavLinks(false)}
 
-        <div className="border-t border-zinc-800/80 p-3">
+        <div className="border-t border-border p-3 bg-slate-50/60 dark:bg-slate-900/40">
           <div className="flex items-center gap-2.5">
-            <Avatar className="h-8 w-8 border border-zinc-800 shrink-0">
-              <AvatarFallback className="bg-zinc-900 text-xs text-zinc-200">
+            <Avatar className="h-8 w-8 border border-sky-200 dark:border-sky-800 shrink-0">
+              <AvatarFallback className="bg-gradient-to-br from-sky-500 to-blue-600 text-xs font-semibold text-white">
                 {initials}
               </AvatarFallback>
             </Avatar>
             {!collapsed && (
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-medium text-zinc-100 truncate">
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
                   {user.name ?? "Life OS User"}
                 </p>
-                <p className="text-[11px] text-zinc-500 truncate">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                   {user.email}
                 </p>
               </div>
@@ -145,14 +139,14 @@ export function AppShell({ user, children }: AppShellProps) {
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Command Bar */}
-        <header className="sticky top-0 z-30 h-14 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur px-4 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 h-14 border-b border-border bg-card/90 backdrop-blur px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 flex-1 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
                   variant="outline"
                   size="icon"
-                  className="md:hidden border-zinc-800 bg-zinc-900 shrink-0"
+                  className="md:hidden border-border bg-card text-foreground shrink-0"
                   aria-label="Open navigation menu"
                 >
                   <Menu className="h-4 w-4" />
@@ -160,11 +154,10 @@ export function AppShell({ user, children }: AppShellProps) {
               </SheetTrigger>
               <SheetContent
                 side="left"
-                className="w-64 p-0 border-zinc-800 bg-zinc-950 text-zinc-100"
+                className="w-64 p-0 border-border bg-sidebar text-sidebar-foreground"
               >
-                <div className="h-14 flex items-center gap-2.5 px-4 border-b border-zinc-800">
-                  <Sparkles className="h-4 w-4 text-zinc-100" />
-                  <span className="text-sm font-semibold">PlanBuddy Life OS</span>
+                <div className="h-14 flex items-center px-4 border-b border-border">
+                  <BrandLogo variant="sidebar" />
                 </div>
                 {renderNavLinks(true)}
               </SheetContent>
@@ -174,6 +167,7 @@ export function AppShell({ user, children }: AppShellProps) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle />
             <QuickCreateModal
               open={quickCreateOpen}
               onOpenChange={setQuickCreateOpen}
@@ -186,10 +180,10 @@ export function AppShell({ user, children }: AppShellProps) {
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="h-9 px-2 gap-2 hover:bg-zinc-900"
+                  className="h-9 px-2 gap-2 hover:bg-muted"
                 >
-                  <Avatar className="h-7 w-7 border border-zinc-800">
-                    <AvatarFallback className="bg-zinc-900 text-xs text-zinc-200">
+                  <Avatar className="h-7 w-7 border border-sky-200 dark:border-sky-800">
+                    <AvatarFallback className="bg-gradient-to-br from-sky-500 to-blue-600 text-xs font-semibold text-white">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
@@ -197,17 +191,17 @@ export function AppShell({ user, children }: AppShellProps) {
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-56 border-zinc-800 bg-zinc-950 text-zinc-100"
+                className="w-56 border-border bg-popover text-popover-foreground shadow-md"
               >
                 <DropdownMenuLabel>
-                  <p className="text-sm font-medium">{user.name ?? "Account"}</p>
-                  <p className="text-xs font-normal text-zinc-400 truncate">
+                  <p className="text-sm font-medium text-foreground">{user.name ?? "Account"}</p>
+                  <p className="text-xs font-normal text-muted-foreground truncate">
                     {user.email}
                   </p>
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-zinc-800" />
+                <DropdownMenuSeparator className="bg-border" />
                 <DropdownMenuItem
-                  className="text-red-400 focus:text-red-300 cursor-pointer"
+                  className="text-rose-600 dark:text-rose-400 focus:text-rose-700 focus:bg-rose-50 dark:focus:bg-rose-500/10 dark:focus:text-rose-300 cursor-pointer"
                   onClick={() => signOut({ callbackUrl: "/login" })}
                 >
                   <LogOut className="mr-2 h-4 w-4" />

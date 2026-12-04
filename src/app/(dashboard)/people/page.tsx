@@ -50,7 +50,7 @@ export default function PeoplePage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">Loading contacts...</div>
+        <div className="text-sm text-muted-foreground py-8">Loading contacts...</div>
       }
     >
       <PeopleContent />

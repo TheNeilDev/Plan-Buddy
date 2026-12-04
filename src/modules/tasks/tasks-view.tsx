@@ -71,10 +71,10 @@ interface TasksViewProps {
 }
 
 const PRIORITY_STYLES: Record<TaskPriority, string> = {
-  URGENT: "bg-red-500/15 text-red-300 border-red-500/30",
-  HIGH: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  MEDIUM: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  LOW: "bg-zinc-800 text-zinc-300 border-zinc-700",
+  URGENT: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30",
+  HIGH: "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30",
+  MEDIUM: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30",
+  LOW: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
 };
 
 const POMODORO_PRESETS = {
@@ -211,11 +211,13 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 flex items-center gap-2">
-            <CheckSquare className="h-6 w-6 text-indigo-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
+              <CheckSquare className="h-5 w-5" />
+            </span>
             Tasks &amp; Focus Mode
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground mt-1">
             Kanban &amp; list execution across General, Work, and Study modes
             with integrated Pomodoro timer
           </p>
@@ -225,17 +227,17 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
           <Button
             size="sm"
             variant={focusOpen ? "secondary" : "outline"}
-            className="border-zinc-800 gap-1.5"
+            className="gap-1.5"
             onClick={() => setFocusOpen((v) => !v)}
           >
-            <Timer className="h-4 w-4 text-indigo-400" />
+            <Timer className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             {focusOpen ? "Hide Focus Mode" : "Study/Work Focus Mode"}
           </Button>
 
-          <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5">
+          <div className="flex items-center rounded-lg border border-border bg-card p-0.5 shadow-2xs">
             <Button
               size="sm"
-              variant={layout === "kanban" ? "secondary" : "ghost"}
+              variant={layout === "kanban" ? "default" : "ghost"}
               className="h-7 px-2.5 text-xs gap-1"
               onClick={() => setLayout("kanban")}
             >
@@ -244,7 +246,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
             </Button>
             <Button
               size="sm"
-              variant={layout === "list" ? "secondary" : "ghost"}
+              variant={layout === "list" ? "default" : "ghost"}
               className="h-7 px-2.5 text-xs gap-1"
               onClick={() => setLayout("list")}
             >
@@ -255,12 +257,12 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
 
           <Dialog open={createOpen} onOpenChange={setCreateOpen}>
             <DialogTrigger asChild>
-              <Button size="sm">
+              <Button size="sm" variant="success">
                 <Plus className="mr-1.5 h-4 w-4" />
                 New Task
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-lg border-zinc-800 bg-zinc-950 text-zinc-100">
+            <DialogContent className="sm:max-w-lg border-border bg-card text-foreground">
               <DialogHeader>
                 <DialogTitle>Create Task</DialogTitle>
                 <DialogDescription>
@@ -276,7 +278,6 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                     onChange={(e) => setNewTitle(e.target.value)}
                     placeholder="Finish consensus protocol notes"
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="grid grid-cols-3 gap-2">
@@ -286,10 +287,10 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                       value={newPriority}
                       onValueChange={(v) => setNewPriority(v as TaskPriority)}
                     >
-                      <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                      <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-zinc-950 border-zinc-800">
+                      <SelectContent>
                         <SelectItem value="LOW">LOW</SelectItem>
                         <SelectItem value="MEDIUM">MEDIUM</SelectItem>
                         <SelectItem value="HIGH">HIGH</SelectItem>
@@ -303,10 +304,10 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                       value={newMode}
                       onValueChange={(v) => setNewMode(v as TaskMode)}
                     >
-                      <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                      <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-zinc-950 border-zinc-800">
+                      <SelectContent>
                         <SelectItem value="GENERAL">GENERAL</SelectItem>
                         <SelectItem value="WORK">WORK</SelectItem>
                         <SelectItem value="STUDY">STUDY</SelectItem>
@@ -321,7 +322,6 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                       min={5}
                       value={newDuration}
                       onChange={(e) => setNewDuration(e.target.value)}
-                      className="bg-zinc-900 border-zinc-800"
                     />
                   </div>
                 </div>
@@ -333,16 +333,15 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                       type="date"
                       value={newDue}
                       onChange={(e) => setNewDue(e.target.value)}
-                      className="bg-zinc-900 border-zinc-800"
                     />
                   </div>
                   <div className="space-y-1.5">
                     <Label>Goal (optional)</Label>
                     <Select value={newGoalId} onValueChange={setNewGoalId}>
-                      <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                      <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-zinc-950 border-zinc-800">
+                      <SelectContent>
                         <SelectItem value="NONE">No linked goal</SelectItem>
                         {goals.map((g) => (
                           <SelectItem key={g.id} value={g.id}>
@@ -360,7 +359,6 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                     value={newLocation}
                     onChange={(e) => setNewLocation(e.target.value)}
                     placeholder="Home Office / North Campus"
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -370,10 +368,9 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                     rows={2}
                     value={newDesc}
                     onChange={(e) => setNewDesc(e.target.value)}
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
-                <Button type="submit" className="w-full" disabled={isPending}>
+                <Button type="submit" variant="success" className="w-full" disabled={isPending}>
                   {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Save Task
                 </Button>
@@ -385,12 +382,14 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
 
       {/* Study/Work Pomodoro Focus Mode */}
       {focusOpen && (
-        <Card className="border-indigo-500/30 bg-gradient-to-br from-indigo-950/30 via-zinc-900/80 to-zinc-950">
+        <Card className="border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-sky-50 dark:border-indigo-500/30 dark:from-indigo-950/40 dark:via-card dark:to-sky-950/30 shadow-xs">
           <CardHeader className="pb-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <CardTitle className="text-base flex items-center gap-2">
-                  <Timer className="h-4 w-4 text-indigo-400" />
+                <CardTitle className="text-base flex items-center gap-2 text-foreground">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400">
+                    <Timer className="h-4 w-4" />
+                  </span>
                   Study &amp; Work Focus Mode
                 </CardTitle>
                 <CardDescription>
@@ -406,8 +405,8 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                       variant={preset === key ? "default" : "outline"}
                       className={
                         preset === key
-                          ? "h-7 text-xs"
-                          : "h-7 text-xs border-zinc-800 bg-zinc-900 text-zinc-300"
+                          ? "h-7 text-xs bg-indigo-600 text-white hover:bg-indigo-700"
+                          : "h-7 text-xs border-border bg-card text-foreground"
                       }
                       onClick={() => selectPreset(key)}
                     >
@@ -421,12 +420,12 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
           <CardContent className="space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-2 flex-1 min-w-0">
-                <Label className="text-xs text-zinc-400">Active Focus Task</Label>
+                <Label className="text-xs text-muted-foreground">Active Focus Task</Label>
                 <Select value={activeTaskId} onValueChange={setActiveTaskId}>
-                  <SelectTrigger className="bg-zinc-950 border-zinc-800">
+                  <SelectTrigger className="bg-card border-border">
                     <SelectValue placeholder="Choose a task to focus on..." />
                   </SelectTrigger>
-                  <SelectContent className="bg-zinc-950 border-zinc-800">
+                  <SelectContent>
                     {tasks
                       .filter((t) => t.status !== "DONE")
                       .map((t) => (
@@ -437,7 +436,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                   </SelectContent>
                 </Select>
                 {activeFocusTask && (
-                  <p className="text-xs text-zinc-400 truncate">
+                  <p className="text-xs text-muted-foreground truncate">
                     {activeFocusTask.priority} priority •{" "}
                     {activeFocusTask.estimatedDurationMinutes ?? 30}m est.
                     {activeFocusTask.goalTitle
@@ -448,14 +447,14 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
               </div>
 
               <div className="flex items-center gap-4 shrink-0">
-                <div className="text-4xl font-mono font-bold tracking-tight text-zinc-50 tabular-nums">
+                <div className="text-4xl font-mono font-bold tracking-tight text-indigo-950 dark:text-indigo-100 tabular-nums">
                   {mm}:{ss}
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Button
                     size="sm"
                     onClick={() => setTimerRunning((r) => !r)}
-                    className="gap-1.5"
+                    className="gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700"
                   >
                     {timerRunning ? (
                       <>
@@ -470,7 +469,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                   <Button
                     size="icon"
                     variant="outline"
-                    className="border-zinc-800 bg-zinc-900"
+                    className="border-border bg-card"
                     onClick={() => selectPreset(preset)}
                     aria-label="Reset timer"
                   >
@@ -479,23 +478,23 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                   {activeFocusTask && (
                     <Button
                       size="sm"
-                      variant="secondary"
+                      variant="success"
                       disabled={isPending}
                       onClick={() => {
                         setTimerRunning(false);
                         handleStatusChange(activeFocusTask.id, "DONE");
                       }}
                     >
-                      <CheckCircle2 className="mr-1.5 h-4 w-4 text-emerald-400" />
+                      <CheckCircle2 className="mr-1.5 h-4 w-4" />
                       Mark Done
                     </Button>
                   )}
                 </div>
               </div>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-indigo-100 dark:bg-indigo-950 overflow-hidden">
               <div
-                className="h-full bg-indigo-500 transition-all duration-500"
+                className="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -509,7 +508,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
           placeholder="Search tasks or linked goals..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="max-w-xs bg-zinc-900 border-zinc-800"
+          className="max-w-xs bg-card border-border"
         />
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1">
@@ -520,8 +519,8 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                 variant={modeFilter === m ? "default" : "outline"}
                 className={
                   modeFilter === m
-                    ? "h-7 text-xs"
-                    : "h-7 text-xs border-zinc-800 bg-zinc-900 text-zinc-400"
+                    ? "h-7 text-xs bg-emerald-600 text-white hover:bg-emerald-700"
+                    : "h-7 text-xs border-border bg-card text-muted-foreground"
                 }
                 onClick={() => setModeFilter(m)}
               >
@@ -530,10 +529,10 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
             ))}
           </div>
           <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-            <SelectTrigger className="w-36 h-8 bg-zinc-900 border-zinc-800 text-xs">
+            <SelectTrigger className="w-36 h-8 bg-card border-border text-xs">
               <SelectValue placeholder="Priority" />
             </SelectTrigger>
-            <SelectContent className="bg-zinc-950 border-zinc-800">
+            <SelectContent>
               <SelectItem value="ALL">All Priorities</SelectItem>
               <SelectItem value="URGENT">URGENT</SelectItem>
               <SelectItem value="HIGH">HIGH</SelectItem>
@@ -549,37 +548,47 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
         <div className="grid gap-4 lg:grid-cols-3">
           {(["TODO", "IN_PROGRESS", "DONE"] as TaskStatus[]).map((statusCol) => {
             const colTasks = filteredTasks.filter((t) => t.status === statusCol);
+            const colHeaderStyles: Record<TaskStatus, string> = {
+              TODO: "text-foreground",
+              IN_PROGRESS: "text-indigo-700 dark:text-indigo-300",
+              DONE: "text-emerald-700 dark:text-emerald-300",
+            };
+            const colBadgeStyles: Record<TaskStatus, string> = {
+              TODO: "bg-muted text-muted-foreground",
+              IN_PROGRESS: "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
+              DONE: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
+            };
             return (
-              <Card key={statusCol} className="border-zinc-800 bg-zinc-900/50">
+              <Card key={statusCol} className="border-border bg-card shadow-xs">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-semibold text-zinc-200">
+                    <CardTitle className={`text-sm font-semibold ${colHeaderStyles[statusCol]}`}>
                       {statusCol.replace("_", " ")}
                     </CardTitle>
-                    <Badge variant="secondary" className="bg-zinc-800 text-zinc-300">
+                    <Badge variant="secondary" className={colBadgeStyles[statusCol]}>
                       {colTasks.length}
                     </Badge>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {colTasks.length === 0 ? (
-                    <p className="text-xs text-zinc-500 py-6 text-center">
+                    <p className="text-xs text-muted-foreground py-6 text-center">
                       No tasks in this column
                     </p>
                   ) : (
                     colTasks.map((task) => (
                       <div
                         key={task.id}
-                        className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3 space-y-2.5"
+                        className="rounded-lg border border-border bg-muted/40 p-3 space-y-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <p className="text-sm font-medium text-zinc-100 leading-snug">
+                          <p className="text-sm font-medium text-foreground leading-snug">
                             {task.title}
                           </p>
                           <button
                             type="button"
                             onClick={() => handleDelete(task.id)}
-                            className="text-zinc-600 hover:text-red-400 shrink-0"
+                            className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400 shrink-0"
                             title="Delete task"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -587,7 +596,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                         </div>
 
                         {task.description && (
-                          <p className="text-xs text-zinc-400 line-clamp-2">
+                          <p className="text-xs text-muted-foreground line-clamp-2">
                             {task.description}
                           </p>
                         )}
@@ -603,31 +612,31 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                           </Badge>
                           <Badge
                             variant="outline"
-                            className="text-[10px] border-zinc-700 text-zinc-300"
+                            className="text-[10px] border-border bg-card text-foreground"
                           >
                             {task.mode}
                           </Badge>
                           {task.estimatedDurationMinutes && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500">
-                              <Clock className="h-3 w-3" />
+                            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                              <Clock className="h-3 w-3 text-sky-600 dark:text-sky-400" />
                               {task.estimatedDurationMinutes}m
                             </span>
                           )}
                           {task.locationName && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500">
-                              <MapPin className="h-3 w-3" />
+                            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                              <MapPin className="h-3 w-3 text-orange-500 dark:text-orange-400" />
                               {task.locationName}
                             </span>
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-zinc-800/80">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border/80">
                           <div className="flex items-center gap-1">
                             {statusCol !== "TODO" && (
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-6 px-2 text-[11px] text-zinc-400"
+                                className="h-6 px-2 text-[11px] text-muted-foreground"
                                 onClick={() =>
                                   handleStatusChange(task.id, "TODO")
                                 }
@@ -639,7 +648,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-6 px-2 text-[11px] text-indigo-300"
+                                className="h-6 px-2 text-[11px] text-indigo-700 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-indigo-500/15"
                                 onClick={() =>
                                   handleStatusChange(task.id, "IN_PROGRESS")
                                 }
@@ -651,7 +660,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-6 px-2 text-[11px] text-emerald-300"
+                                className="h-6 px-2 text-[11px] text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-500/15"
                                 onClick={() =>
                                   handleStatusChange(task.id, "DONE")
                                 }
@@ -664,7 +673,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                             <Button
                               size="sm"
                               variant="outline"
-                              className="h-6 px-2 text-[11px] border-zinc-700"
+                              className="h-6 px-2 text-[11px] border-indigo-200 text-indigo-700 hover:bg-indigo-50 dark:border-indigo-500/40 dark:text-indigo-300 dark:hover:bg-indigo-500/15"
                               onClick={() => startFocusOnTask(task.id)}
                             >
                               Focus
@@ -681,25 +690,25 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
         </div>
       ) : (
         /* LIST VIEW */
-        <Card className="border-zinc-800 bg-zinc-900/50">
-          <CardContent className="p-0 divide-y divide-zinc-800/80">
+        <Card className="border-border bg-card shadow-xs">
+          <CardContent className="p-0 divide-y divide-border">
             {filteredTasks.length === 0 ? (
-              <p className="text-sm text-zinc-500 py-8 text-center">
+              <p className="text-sm text-muted-foreground py-8 text-center">
                 No tasks match your filters.
               </p>
             ) : (
               filteredTasks.map((task) => (
                 <div
                   key={task.id}
-                  className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-muted/40"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`font-medium text-sm ${
                           task.status === "DONE"
-                            ? "line-through text-zinc-500"
-                            : "text-zinc-100"
+                            ? "line-through text-muted-foreground"
+                            : "text-foreground"
                         }`}
                       >
                         {task.title}
@@ -714,12 +723,12 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                       </Badge>
                       <Badge
                         variant="outline"
-                        className="text-[10px] border-zinc-700 text-zinc-300"
+                        className="text-[10px] border-border bg-muted/50 text-foreground"
                       >
                         {task.mode}
                       </Badge>
                     </div>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-muted-foreground">
                       {task.goalTitle ? `Goal: ${task.goalTitle} • ` : ""}
                       {task.estimatedDurationMinutes ?? 30}m
                       {task.dueDate
@@ -738,10 +747,10 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                         handleStatusChange(task.id, v as TaskStatus)
                       }
                     >
-                      <SelectTrigger className="w-32 h-8 bg-zinc-950 border-zinc-800 text-xs">
+                      <SelectTrigger className="w-32 h-8 bg-card border-border text-xs">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-zinc-950 border-zinc-800">
+                      <SelectContent>
                         <SelectItem value="TODO">TODO</SelectItem>
                         <SelectItem value="IN_PROGRESS">IN PROGRESS</SelectItem>
                         <SelectItem value="DONE">DONE</SelectItem>
@@ -750,8 +759,8 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                     {task.status !== "DONE" && (
                       <Button
                         size="sm"
-                        variant="outline"
-                        className="h-8 text-xs border-zinc-800"
+                        variant="secondary"
+                        className="h-8 text-xs"
                         onClick={() => startFocusOnTask(task.id)}
                       >
                         Focus
@@ -760,7 +769,7 @@ export function TasksView({ tasks, goals }: TasksViewProps) {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="h-8 w-8 text-zinc-500 hover:text-red-400"
+                      className="h-8 w-8 text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                       onClick={() => handleDelete(task.id)}
                       aria-label="Delete task"
                     >

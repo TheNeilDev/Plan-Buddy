@@ -135,10 +135,10 @@ const RSVP_CYCLE: EventGuest["rsvp"][] = [
 ];
 
 const RSVP_BADGE: Record<EventGuest["rsvp"], string> = {
-  CONFIRMED: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  MAYBE: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  DECLINED: "bg-red-500/15 text-red-300 border-red-500/30",
-  INVITED: "bg-zinc-800 text-zinc-300 border-zinc-700",
+  CONFIRMED: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30",
+  MAYBE: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30",
+  DECLINED: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30",
+  INVITED: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
 };
 
 function EventCard({ event }: { event: EventPlannerDTO }) {
@@ -193,13 +193,13 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
       : 0;
 
   return (
-    <Card className="border-zinc-800 bg-zinc-900/60">
+    <Card className="border-border bg-card shadow-xs">
       <CardHeader>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <CardTitle className="text-lg">{event.title}</CardTitle>
-              <Badge variant="outline" className="border-zinc-700 text-xs">
+              <CardTitle className="text-lg text-foreground">{event.title}</CardTitle>
+              <Badge variant="outline" className="border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300 text-xs">
                 {event.category}
               </Badge>
             </div>
@@ -215,7 +215,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
               </span>
               {(venue || event.locationName) && (
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" />
+                  <MapPin className="h-3.5 w-3.5 text-orange-500 dark:text-orange-400" />
                   {venue || event.locationName}
                 </span>
               )}
@@ -225,6 +225,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
           {!event.hasPlan ? (
             <Button
               size="sm"
+              variant="warm"
               disabled={isPending}
               onClick={() =>
                 persistPlan([], [], [], event.locationName ?? "", "500")
@@ -239,7 +240,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                 value={venue}
                 onChange={(e) => setVenue(e.target.value)}
                 placeholder="Venue name"
-                className="h-8 w-52 bg-zinc-950 border-zinc-800 text-xs"
+                className="h-8 w-52 bg-card border-border text-xs"
               />
               <Input
                 type="number"
@@ -247,7 +248,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="Budget ($)"
-                className="h-8 w-28 bg-zinc-950 border-zinc-800 text-xs"
+                className="h-8 w-28 bg-card border-border text-xs"
               />
               <Button
                 size="sm"
@@ -267,8 +268,8 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-3">
             {/* Guest RSVP Tracker */}
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-3.5 space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <div className="rounded-lg border border-border bg-muted/40 p-3.5 space-y-2.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
                 <Users className="h-3.5 w-3.5" /> Guest RSVP ({guests.length})
               </p>
               <div className="space-y-1.5">
@@ -277,7 +278,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                     key={`${g.name}-${idx}`}
                     className="flex items-center justify-between gap-2 text-xs"
                   >
-                    <span className="text-zinc-200 truncate">{g.name}</span>
+                    <span className="text-foreground truncate">{g.name}</span>
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
@@ -310,7 +311,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                           setGuests(next);
                           persistPlan(next);
                         }}
-                        className="text-zinc-600 hover:text-red-400"
+                        className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
@@ -340,7 +341,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                   value={newGuestName}
                   onChange={(e) => setNewGuestName(e.target.value)}
                   placeholder="Add guest..."
-                  className="h-7 text-xs bg-zinc-900 border-zinc-800"
+                  className="h-7 text-xs bg-card border-border"
                 />
                 <Button type="submit" size="sm" className="h-7 px-2 text-xs">
                   Add
@@ -349,8 +350,8 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
             </div>
 
             {/* Event Checklist */}
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-3.5 space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <div className="rounded-lg border border-border bg-muted/40 p-3.5 space-y-2.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 Checklist ({checklist.filter((c) => c.done).length}/
                 {checklist.length})
               </p>
@@ -372,13 +373,13 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                       }}
                     >
                       {c.done ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       ) : (
-                        <Circle className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
+                        <Circle className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                       )}
                       <span
                         className={`truncate ${
-                          c.done ? "line-through text-zinc-500" : "text-zinc-200"
+                          c.done ? "line-through text-muted-foreground" : "text-foreground"
                         }`}
                       >
                         {c.item}
@@ -391,7 +392,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                         setChecklist(next);
                         persistPlan(guests, next);
                       }}
-                      className="text-zinc-600 hover:text-red-400 shrink-0"
+                      className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400 shrink-0"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>
@@ -416,17 +417,17 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                   value={newTaskText}
                   onChange={(e) => setNewTaskText(e.target.value)}
                   placeholder="Add checklist item..."
-                  className="h-7 text-xs bg-zinc-900 border-zinc-800"
+                  className="h-7 text-xs bg-card border-border"
                 />
-                <Button type="submit" size="sm" className="h-7 px-2 text-xs">
+                <Button type="submit" size="sm" variant="success" className="h-7 px-2 text-xs">
                   Add
                 </Button>
               </form>
             </div>
 
             {/* Sub-schedule timeline */}
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-3.5 space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <div className="rounded-lg border border-border bg-muted/40 p-3.5 space-y-2.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-orange-700 dark:text-orange-300 flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5" /> Sub-Schedule
               </p>
               <div className="space-y-1.5">
@@ -436,10 +437,10 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                     className="flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="flex gap-2 min-w-0">
-                      <span className="font-mono text-zinc-400 shrink-0">
+                      <span className="font-mono text-muted-foreground shrink-0">
                         {s.time}
                       </span>
-                      <span className="text-zinc-200 truncate">{s.activity}</span>
+                      <span className="text-foreground truncate">{s.activity}</span>
                     </div>
                     <button
                       type="button"
@@ -448,7 +449,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                         setSubSchedule(next);
                         persistPlan(guests, checklist, next);
                       }}
-                      className="text-zinc-600 hover:text-red-400 shrink-0"
+                      className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400 shrink-0"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>
@@ -475,15 +476,15 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                 <Input
                   value={newSlotTime}
                   onChange={(e) => setNewSlotTime(e.target.value)}
-                  className="h-7 w-16 text-xs font-mono bg-zinc-900 border-zinc-800"
+                  className="h-7 w-16 text-xs font-mono bg-card border-border"
                 />
                 <Input
                   value={newSlotActivity}
                   onChange={(e) => setNewSlotActivity(e.target.value)}
                   placeholder="Activity..."
-                  className="h-7 text-xs bg-zinc-900 border-zinc-800"
+                  className="h-7 text-xs bg-card border-border"
                 />
-                <Button type="submit" size="sm" className="h-7 px-2 text-xs">
+                <Button type="submit" size="sm" variant="warm" className="h-7 px-2 text-xs">
                   Add
                 </Button>
               </form>
@@ -491,13 +492,13 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
           </div>
 
           {/* Event-linked Expenses */}
-          <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-3.5 space-y-2.5">
+          <div className="rounded-lg border border-border bg-muted/40 p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-300 flex items-center gap-1.5">
                 <Receipt className="h-3.5 w-3.5" /> Event-Linked Expenses
               </p>
-              <span className="text-xs text-zinc-300 flex items-center gap-1">
-                <Wallet className="h-3.5 w-3.5 text-emerald-400" />$
+              <span className="text-xs text-foreground font-medium flex items-center gap-1">
+                <Wallet className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />$
                 {spentTotal.toFixed(2)}
                 {budgetNum > 0
                   ? ` / $${budgetNum.toFixed(0)} (${budgetPct}%)`
@@ -506,7 +507,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
             </div>
 
             {budgetNum > 0 && (
-              <div className="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
                 <div
                   className={`h-full rounded-full ${
                     budgetPct > 90 ? "bg-amber-500" : "bg-emerald-500"
@@ -520,12 +521,12 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
               {event.expenses.map((exp) => (
                 <div
                   key={exp.id}
-                  className="flex items-center justify-between text-xs rounded border border-zinc-800/80 bg-zinc-900/60 px-2.5 py-1.5"
+                  className="flex items-center justify-between text-xs rounded border border-border bg-card px-2.5 py-1.5"
                 >
-                  <span className="text-zinc-300 truncate">
+                  <span className="text-muted-foreground truncate">
                     {exp.description ?? "Event expense"}
                   </span>
-                  <span className="font-mono text-zinc-100 shrink-0">
+                  <span className="font-mono font-medium text-foreground shrink-0">
                     ${exp.amount.toFixed(2)}
                   </span>
                 </div>
@@ -554,7 +555,7 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                 value={expDesc}
                 onChange={(e) => setExpDesc(e.target.value)}
                 placeholder="Log event expense (e.g. Decorations, Catering)..."
-                className="h-8 text-xs bg-zinc-900 border-zinc-800 flex-1"
+                className="h-8 text-xs bg-card border-border flex-1"
               />
               <Input
                 type="number"
@@ -563,12 +564,12 @@ function EventCard({ event }: { event: EventPlannerDTO }) {
                 value={expAmt}
                 onChange={(e) => setExpAmt(e.target.value)}
                 placeholder="Amount $"
-                className="h-8 w-28 text-xs bg-zinc-900 border-zinc-800"
+                className="h-8 w-28 text-xs bg-card border-border"
               />
               <Button
                 type="submit"
                 size="sm"
-                className="h-8 text-xs"
+                className="h-8 text-xs bg-teal-600 text-white hover:bg-teal-700"
                 disabled={isPending}
               >
                 Log Expense
@@ -669,11 +670,13 @@ export function EventsView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 flex items-center gap-2">
-            <PartyPopper className="h-6 w-6 text-pink-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400">
+              <PartyPopper className="h-5 w-5" />
+            </span>
             Event Planner
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground mt-1">
             Manage venues, guest RSVPs, checklists, run-of-show timelines &amp;
             event-linked expenses
           </p>
@@ -681,12 +684,12 @@ export function EventsView({
 
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
           <DialogTrigger asChild>
-            <Button size="sm">
+            <Button size="sm" variant="warm">
               <Plus className="mr-1.5 h-4 w-4" />
               New Event Plan
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-lg border-zinc-800 bg-zinc-950 text-zinc-100">
+          <DialogContent className="sm:max-w-lg border-border bg-card text-foreground">
             <DialogHeader>
               <DialogTitle>Create Event Plan</DialogTitle>
               <DialogDescription>
@@ -696,13 +699,13 @@ export function EventsView({
             </DialogHeader>
 
             {previewConflicts.length > 0 && (
-              <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 space-y-1">
-                <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
-                  <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />
+              <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/10 p-3 space-y-1">
+                <div className="flex items-center gap-2 text-xs font-semibold text-amber-900 dark:text-amber-200">
+                  <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
                   Conflict Warning ({previewConflicts.length})
                 </div>
                 {previewConflicts.map((c) => (
-                  <p key={c.id} className="text-xs text-amber-300/90">
+                  <p key={c.id} className="text-xs text-amber-800 dark:text-amber-300/90">
                     • {c.message}
                   </p>
                 ))}
@@ -710,7 +713,7 @@ export function EventsView({
             )}
 
             {error && (
-              <div className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              <div className="rounded-md border border-rose-200 bg-rose-50 dark:border-rose-500/40 dark:bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
                 {error}
               </div>
             )}
@@ -724,7 +727,6 @@ export function EventsView({
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Winter Rooftop Dinner"
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
 
@@ -735,10 +737,10 @@ export function EventsView({
                     value={category}
                     onValueChange={(v) => setCategory(v as ScheduleCategory)}
                   >
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       {EVENT_CATEGORIES.map((cat) => (
                         <SelectItem key={cat} value={cat}>
                           {cat}
@@ -755,7 +757,6 @@ export function EventsView({
                     min={0}
                     value={totalBudget}
                     onChange={(e) => setTotalBudget(e.target.value)}
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
@@ -769,7 +770,6 @@ export function EventsView({
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -780,7 +780,6 @@ export function EventsView({
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
@@ -793,7 +792,6 @@ export function EventsView({
                     value={venue}
                     onChange={(e) => setVenue(e.target.value)}
                     placeholder="Skyline Terrace Lounge"
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -804,7 +802,6 @@ export function EventsView({
                     min={0}
                     value={travelMinutes}
                     onChange={(e) => setTravelMinutes(e.target.value)}
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
@@ -816,11 +813,10 @@ export function EventsView({
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
 
-              <Button type="submit" className="w-full" disabled={isPending}>
+              <Button type="submit" variant="warm" className="w-full" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create Event Workspace
               </Button>
@@ -830,20 +826,20 @@ export function EventsView({
       </div>
 
       {events.length === 0 ? (
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-card shadow-xs">
           <CardContent className="py-12 text-center space-y-3">
-            <PartyPopper className="h-10 w-10 text-pink-400/70 mx-auto" />
+            <PartyPopper className="h-10 w-10 text-orange-500 dark:text-orange-400 mx-auto" />
             <div className="space-y-1">
-              <p className="text-base font-medium text-zinc-100">
+              <p className="text-base font-medium text-foreground">
                 No planned events yet
               </p>
-              <p className="text-sm text-zinc-400 max-w-md mx-auto">
+              <p className="text-sm text-muted-foreground max-w-md mx-auto">
                 Create a party, birthday, festival, or major meeting to manage
                 venues, guest RSVPs, checklists, run-of-show timelines, and
                 event budgets.
               </p>
             </div>
-            <Button size="sm" onClick={() => setCreateOpen(true)}>
+            <Button size="sm" variant="warm" onClick={() => setCreateOpen(true)}>
               <Plus className="mr-1.5 h-4 w-4" />
               Create Your First Event
             </Button>

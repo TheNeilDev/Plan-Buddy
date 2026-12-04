@@ -28,6 +28,7 @@ import {
   FinanceChart,
   type BudgetComparisonPoint,
 } from "@/components/finance/finance-chart";
+import { useTheme } from "@/components/theme-provider";
 import {
   Card,
   CardContent,
@@ -97,6 +98,8 @@ export function FinanceView({
   scheduleOptions,
 }: FinanceViewProps) {
   const router = useRouter();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [isPending, startTransition] = useTransition();
 
   // Expense Modal
@@ -153,11 +156,13 @@ export function FinanceView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 flex items-center gap-2">
-            <Wallet className="h-6 w-6 text-amber-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-400">
+              <Wallet className="h-5 w-5" />
+            </span>
             Personal Finance
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground mt-1">
             Track expenses, monthly category limits &amp; event-linked spending (
             {monthYear})
           </p>
@@ -166,18 +171,18 @@ export function FinanceView({
         <div className="flex flex-wrap items-center gap-2">
           <Badge
             variant="outline"
-            className="border-zinc-800 text-zinc-200 px-3 py-1"
+            className="border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300 px-3 py-1 font-medium"
           >
             Remaining: ${remaining.toFixed(2)}
           </Badge>
 
           <Dialog open={budgetOpen} onOpenChange={setBudgetOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" variant="outline" className="border-zinc-800">
+              <Button size="sm" variant="secondary">
                 Set Budget
               </Button>
             </DialogTrigger>
-            <DialogContent className="border-zinc-800 bg-zinc-950 text-zinc-100">
+            <DialogContent className="border-border bg-card text-foreground">
               <DialogHeader>
                 <DialogTitle>Set Monthly Category Budget</DialogTitle>
                 <DialogDescription>
@@ -188,10 +193,10 @@ export function FinanceView({
                 <div className="space-y-1.5">
                   <Label>Category</Label>
                   <Select value={budgetCat} onValueChange={setBudgetCat}>
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       {CATEGORIES.map((c) => (
                         <SelectItem key={c} value={c}>
                           {c}
@@ -210,7 +215,6 @@ export function FinanceView({
                     value={budgetLimit}
                     onChange={(e) => setBudgetLimit(e.target.value)}
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <Button type="submit" className="w-full" disabled={isPending}>
@@ -223,12 +227,12 @@ export function FinanceView({
 
           <Dialog open={expOpen} onOpenChange={setExpOpen}>
             <DialogTrigger asChild>
-              <Button size="sm">
+              <Button size="sm" className="bg-teal-600 text-white hover:bg-teal-700">
                 <Plus className="mr-1.5 h-4 w-4" />
                 Log Expense
               </Button>
             </DialogTrigger>
-            <DialogContent className="border-zinc-800 bg-zinc-950 text-zinc-100">
+            <DialogContent className="border-border bg-card text-foreground">
               <DialogHeader>
                 <DialogTitle>Log Expense</DialogTitle>
                 <DialogDescription>
@@ -249,7 +253,6 @@ export function FinanceView({
                       onChange={(e) => setAmount(e.target.value)}
                       placeholder="32.50"
                       required
-                      className="bg-zinc-900 border-zinc-800"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -260,17 +263,16 @@ export function FinanceView({
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
                       required
-                      className="bg-zinc-900 border-zinc-800"
                     />
                   </div>
                 </div>
                 <div className="space-y-1.5">
                   <Label>Category</Label>
                   <Select value={category} onValueChange={setCategory}>
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       {CATEGORIES.map((c) => (
                         <SelectItem key={c} value={c}>
                           {c}
@@ -285,10 +287,10 @@ export function FinanceView({
                     value={scheduleItemId}
                     onValueChange={setScheduleItemId}
                   >
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       <SelectItem value="NONE">Standalone expense</SelectItem>
                       {scheduleOptions.map((ev) => (
                         <SelectItem key={ev.id} value={ev.id}>
@@ -305,10 +307,9 @@ export function FinanceView({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Dinner or transit reload"
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
-                <Button type="submit" className="w-full" disabled={isPending}>
+                <Button type="submit" className="w-full bg-teal-600 text-white hover:bg-teal-700" disabled={isPending}>
                   {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Save Expense
                 </Button>
@@ -320,9 +321,9 @@ export function FinanceView({
 
       {/* Charts Row */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-card shadow-xs">
           <CardHeader>
-            <CardTitle>Spending by Category</CardTitle>
+            <CardTitle className="text-foreground">Spending by Category</CardTitle>
             <CardDescription>Actual spend vs monthly budget cap</CardDescription>
           </CardHeader>
           <CardContent>
@@ -330,10 +331,12 @@ export function FinanceView({
           </CardContent>
         </Card>
 
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-card shadow-xs">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-sky-400" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400">
+                <TrendingUp className="h-4 w-4" />
+              </span>
               Daily Spend Trend (14d)
             </CardTitle>
             <CardDescription>Daily expenditure velocity</CardDescription>
@@ -347,38 +350,39 @@ export function FinanceView({
                 >
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    stroke="#27272a"
+                    stroke={isDark ? "#334155" : "#e2e8f0"}
                     vertical={false}
                   />
                   <XAxis
                     dataKey="day"
-                    stroke="#71717a"
+                    stroke={isDark ? "#94a3b8" : "#64748b"}
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#71717a"
+                    stroke={isDark ? "#94a3b8" : "#64748b"}
                     fontSize={12}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#09090b",
-                      borderColor: "#27272a",
-                      borderRadius: "8px",
-                      color: "#f4f4f5",
+                      backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                      borderColor: isDark ? "#334155" : "#e2e8f0",
+                      borderRadius: "10px",
+                      color: isDark ? "#f8fafc" : "#0f172a",
                       fontSize: "12px",
+                      boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="amount"
                     name="Daily Spend ($)"
-                    stroke="#f59e0b"
-                    fill="#f59e0b"
-                    fillOpacity={0.2}
+                    stroke="#ea7b24"
+                    fill="#fb923c"
+                    fillOpacity={0.22}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -389,9 +393,9 @@ export function FinanceView({
 
       {/* Progress Bars + Ledger */}
       <div className="grid gap-6 lg:grid-cols-5">
-        <Card className="lg:col-span-2 border-zinc-800 bg-zinc-900/60">
+        <Card className="lg:col-span-2 border-border bg-card shadow-xs">
           <CardHeader>
-            <CardTitle>Category Progress</CardTitle>
+            <CardTitle className="text-foreground">Category Progress</CardTitle>
             <CardDescription>
               Total ${totalSpent.toFixed(2)} of ${totalBudget.toFixed(0)} budget
             </CardDescription>
@@ -404,17 +408,17 @@ export function FinanceView({
               return (
                 <div key={row.category} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-zinc-200 font-medium">
+                    <span className="text-foreground font-medium">
                       {row.category}
                     </span>
-                    <span className="text-zinc-400">
+                    <span className="text-muted-foreground">
                       ${row.spent.toFixed(2)} / ${row.limit.toFixed(0)}
                     </span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
-                        pct > 85 ? "bg-amber-500" : "bg-sky-500"
+                        pct > 85 ? "bg-orange-500" : "bg-teal-500"
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -425,10 +429,12 @@ export function FinanceView({
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3 border-zinc-800 bg-zinc-900/60">
+        <Card className="lg:col-span-3 border-border bg-card shadow-xs">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Receipt className="h-4 w-4 text-zinc-400" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400">
+                <Receipt className="h-4 w-4" />
+              </span>
               Expense Ledger ({expenses.length})
             </CardTitle>
           </CardHeader>
@@ -436,13 +442,13 @@ export function FinanceView({
             {expenses.map((exp) => (
               <div
                 key={exp.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-zinc-800/80 bg-zinc-950/60 px-3.5 py-2.5"
+                className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-zinc-100 truncate">
+                  <p className="text-sm font-medium text-foreground truncate">
                     {exp.description ?? exp.category}
                   </p>
-                  <p className="text-xs text-zinc-500 truncate">
+                  <p className="text-xs text-muted-foreground truncate">
                     {exp.category} •{" "}
                     {new Date(exp.date).toLocaleDateString("en-US", {
                       month: "short",
@@ -452,7 +458,7 @@ export function FinanceView({
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono text-sm font-semibold text-zinc-100">
+                  <span className="font-mono text-sm font-semibold text-foreground">
                     ${exp.amount.toFixed(2)}
                   </span>
                   <button
@@ -464,7 +470,7 @@ export function FinanceView({
                         router.refresh();
                       });
                     }}
-                    className="text-zinc-600 hover:text-red-400"
+                    className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                     title="Delete expense"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

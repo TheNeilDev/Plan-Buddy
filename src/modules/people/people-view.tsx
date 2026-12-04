@@ -129,11 +129,13 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 flex items-center gap-2">
-            <Users className="h-6 w-6 text-cyan-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400">
+              <Users className="h-5 w-5" />
+            </span>
             People Manager
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground mt-1">
             Contacts, relationship notes, linked events &amp; birthday
             countdowns
           </p>
@@ -144,9 +146,9 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search contacts..."
-            className="w-48 h-8 bg-zinc-900 border-zinc-800 text-xs"
+            className="w-48 h-8 bg-card border-border text-xs"
           />
-          <Button size="sm" onClick={openCreate}>
+          <Button size="sm" className="bg-indigo-600 text-white hover:bg-indigo-700" onClick={openCreate}>
             <Plus className="mr-1.5 h-4 w-4" />
             Add Contact
           </Button>
@@ -154,15 +156,15 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
       </div>
 
       {upcomingBirthdays.length > 0 && (
-        <div className="rounded-xl border border-pink-500/30 bg-pink-500/10 p-4 flex flex-wrap items-center gap-3">
-          <span className="text-xs font-semibold text-pink-200 flex items-center gap-1.5">
-            <Cake className="h-4 w-4 text-pink-400" />
+        <div className="rounded-xl border border-pink-200 bg-gradient-to-r from-pink-50 to-orange-50 dark:border-pink-500/30 dark:from-pink-500/10 dark:to-orange-500/10 p-4 flex flex-wrap items-center gap-3">
+          <span className="text-xs font-semibold text-pink-800 dark:text-pink-200 flex items-center gap-1.5">
+            <Cake className="h-4 w-4 text-pink-600 dark:text-pink-400" />
             Upcoming Birthdays:
           </span>
           {upcomingBirthdays.map((c) => (
             <Badge
               key={c.id}
-              className="bg-pink-500/20 text-pink-200 border border-pink-500/30 text-xs"
+              className="bg-card text-pink-700 border border-pink-200 dark:text-pink-200 dark:border-pink-500/30 text-xs shadow-2xs"
             >
               {c.name} •{" "}
               {c.daysUntilBirthday === 0
@@ -175,11 +177,11 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((contact) => (
-          <Card key={contact.id} className="border-zinc-800 bg-zinc-900/60">
+          <Card key={contact.id} className="border-border bg-card shadow-xs">
             <CardHeader>
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <CardTitle className="text-base">{contact.name}</CardTitle>
+                  <CardTitle className="text-base text-foreground">{contact.name}</CardTitle>
                   <CardDescription>
                     {contact.relationship ?? "Contact"}
                   </CardDescription>
@@ -188,7 +190,7 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                   {contact.birthday && (
                     <Badge
                       variant="outline"
-                      className="border-pink-500/30 text-pink-300 bg-pink-500/10 text-[11px]"
+                      className="border-pink-200 text-pink-700 bg-pink-50 dark:border-pink-500/30 dark:text-pink-300 dark:bg-pink-500/15 text-[11px]"
                     >
                       <Cake className="mr-1 h-3 w-3" />
                       {new Date(contact.birthday).toLocaleDateString("en-US", {
@@ -200,7 +202,7 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                   <button
                     type="button"
                     onClick={() => openEdit(contact)}
-                    className="p-1 text-zinc-500 hover:text-zinc-200"
+                    className="p-1 text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400"
                     title="Edit contact"
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -214,7 +216,7 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                         router.refresh();
                       });
                     }}
-                    className="p-1 text-zinc-500 hover:text-red-400"
+                    className="p-1 text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                     title="Delete contact"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -223,32 +225,32 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
               </div>
             </CardHeader>
             <CardContent className="space-y-3 text-xs">
-              <div className="space-y-1 text-zinc-400">
+              <div className="space-y-1 text-muted-foreground">
                 {contact.email && (
                   <p className="flex items-center gap-2 truncate">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" />
                     {contact.email}
                   </p>
                 )}
                 {contact.phone && (
                   <p className="flex items-center gap-2">
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     {contact.phone}
                   </p>
                 )}
               </div>
 
               {contact.notes && (
-                <p className="text-zinc-300 leading-relaxed">{contact.notes}</p>
+                <p className="text-foreground leading-relaxed">{contact.notes}</p>
               )}
 
               {contact.scheduleItems.length > 0 && (
-                <div className="pt-2 border-t border-zinc-800/80 space-y-1">
-                  <p className="text-[11px] font-medium text-zinc-400 flex items-center gap-1">
+                <div className="pt-2 border-t border-border space-y-1">
+                  <p className="text-[11px] font-medium text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
                     <Calendar className="h-3 w-3" /> Linked Events
                   </p>
                   {contact.scheduleItems.map((ev) => (
-                    <p key={ev.id} className="text-[11px] text-zinc-300 truncate">
+                    <p key={ev.id} className="text-[11px] text-muted-foreground truncate">
                       • {ev.title} (
                       {new Date(ev.startTime).toLocaleDateString("en-US", {
                         month: "short",
@@ -265,7 +267,7 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
       </div>
 
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="border-zinc-800 bg-zinc-950 text-zinc-100">
+        <DialogContent className="border-border bg-card text-foreground">
           <DialogHeader>
             <DialogTitle>{editId ? "Edit Contact" : "Add Contact"}</DialogTitle>
             <DialogDescription>
@@ -281,7 +283,6 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <div className="space-y-1.5">
@@ -291,7 +292,6 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                   value={relationship}
                   onChange={(e) => setRelationship(e.target.value)}
                   placeholder="Friend / Colleague"
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
             </div>
@@ -303,7 +303,6 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <div className="space-y-1.5">
@@ -312,7 +311,6 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                   id="p-phone"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
             </div>
@@ -323,7 +321,6 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                 type="date"
                 value={birthday}
                 onChange={(e) => setBirthday(e.target.value)}
-                className="bg-zinc-900 border-zinc-800"
               />
             </div>
             <div className="space-y-1.5">
@@ -333,10 +330,9 @@ export function PeopleView({ contacts }: { contacts: ContactDTO[] }) {
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="bg-zinc-900 border-zinc-800"
               />
             </div>
-            <Button type="submit" className="w-full" disabled={isPending}>
+            <Button type="submit" className="w-full bg-indigo-600 text-white hover:bg-indigo-700" disabled={isPending}>
               {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {editId ? "Save Changes" : "Add Contact"}
             </Button>

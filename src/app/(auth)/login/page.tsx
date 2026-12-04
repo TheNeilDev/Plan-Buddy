@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
-import { Sparkles, Lock, Mail, ArrowRight, Loader2 } from "lucide-react";
+import { Lock, Mail, ArrowRight, Loader2 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -36,99 +38,77 @@ export default function LoginPage() {
     setLoading(false);
 
     if (res?.error) {
-      setError("Invalid email or password. Try demo@lifeos.app / Demo@1234.");
+      setError("Invalid email or password.");
       return;
     }
 
     window.location.assign("/");
   }
 
-  function fillDemoCredentials() {
-    setEmail("demo@lifeos.app");
-    setPassword("Demo@1234");
-    setError(null);
-  }
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-950 px-4 py-12">
+    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 via-[#FAF7F2] to-orange-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 px-4 py-12">
+      <div className="fixed top-4 right-4 z-20">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md space-y-6">
-        <div className="flex flex-col items-center text-center space-y-2">
-          <div className="h-12 w-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-lg">
-            <Sparkles className="h-6 w-6 text-zinc-100" />
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
-            PlanBuddy Life OS
-          </h1>
-          <p className="text-sm text-zinc-400">
+        <div className="flex flex-col items-center text-center space-y-3">
+          <BrandLogo variant="full" />
+          <h1 className="sr-only">PlanBuddy</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Sign in to your unified schedule, goals, finance &amp; reflection workspace
           </p>
         </div>
 
-        <Card className="border-zinc-800 bg-zinc-900/70 backdrop-blur">
+        <Card className="border-slate-200/90 bg-white shadow-lg shadow-slate-200/60 dark:border-border dark:bg-card dark:shadow-none">
           <CardHeader>
-            <CardTitle className="text-lg">Welcome back</CardTitle>
-            <CardDescription>
-              Enter your credentials or load the seeded demo account
+            <CardTitle className="text-lg text-slate-900 dark:text-foreground">Welcome back</CardTitle>
+            <CardDescription className="text-slate-500 dark:text-muted-foreground">
+              Enter your credentials to sign in
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleSubmit}>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pb-5">
               {error && (
-                <div className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+                <div className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-300">
                   {error}
                 </div>
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email" className="text-slate-700 dark:text-slate-200">Email</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
+                  <Mail className="absolute left-3 top-2.5 h-4 w-4 text-sky-600 dark:text-sky-400" />
                   <Input
                     id="email"
                     type="email"
-                    placeholder="demo@lifeos.app"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="pl-9 bg-zinc-950 border-zinc-800"
+                    className="pl-9 bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 dark:bg-slate-900/70 dark:border-slate-700 dark:text-slate-100 dark:placeholder:text-slate-500"
                     required
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password" className="text-slate-700 dark:text-slate-200">Password</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
+                  <Lock className="absolute left-3 top-2.5 h-4 w-4 text-orange-500 dark:text-orange-400" />
                   <Input
                     id="password"
                     type="password"
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="pl-9 bg-zinc-950 border-zinc-800"
+                    className="pl-9 bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 dark:bg-slate-900/70 dark:border-slate-700 dark:text-slate-100 dark:placeholder:text-slate-500"
                     required
                   />
                 </div>
               </div>
-
-              <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3 flex items-center justify-between gap-3">
-                <div className="text-xs text-zinc-400">
-                  <p className="font-medium text-zinc-200">Demo Account</p>
-                  <p>demo@lifeos.app / Demo@1234</p>
-                </div>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={fillDemoCredentials}
-                >
-                  Use Demo
-                </Button>
-              </div>
             </CardContent>
 
-            <CardFooter className="flex flex-col gap-3 pt-2">
-              <Button type="submit" className="w-full" disabled={loading}>
+            <CardFooter className="flex flex-col gap-3 pt-4">
+              <Button type="submit" className="w-full h-9 font-semibold" disabled={loading}>
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -141,11 +121,11 @@ export default function LoginPage() {
                   </>
                 )}
               </Button>
-              <p className="text-xs text-zinc-400 text-center">
+              <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
                 New to PlanBuddy?{" "}
                 <Link
                   href="/register"
-                  className="text-zinc-100 underline underline-offset-4 hover:text-zinc-300"
+                  className="font-medium text-orange-600 underline underline-offset-4 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300"
                 >
                   Create an account
                 </Link>

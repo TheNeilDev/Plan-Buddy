@@ -101,7 +101,7 @@ export default function EventsPage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">Loading event planner...</div>
+        <div className="text-sm text-muted-foreground py-8">Loading event planner...</div>
       }
     >
       <EventsContent />

@@ -26,8 +26,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-950 flex items-center justify-center text-sm text-zinc-400">
-          Loading Life OS...
+        <div className="min-h-screen bg-background flex items-center justify-center text-sm text-muted-foreground">
+          Loading PlanBuddy...
         </div>
       }
     >

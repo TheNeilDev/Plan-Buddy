@@ -39,7 +39,7 @@ export default function TasksPage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">Loading tasks...</div>
+        <div className="text-sm text-muted-foreground py-8">Loading tasks...</div>
       }
     >
       <TasksContent />

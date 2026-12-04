@@ -151,11 +151,13 @@ export function GoalsView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 flex items-center gap-2">
-            <Target className="h-6 w-6 text-emerald-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">
+              <Target className="h-5 w-5" />
+            </span>
             Goals, Habits &amp; Achievements
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground mt-1">
             Track milestones, check off your 7-day habit grid, and unlock badges
             automatically
           </p>
@@ -164,12 +166,12 @@ export function GoalsView({
         <div className="flex items-center gap-2">
           <Dialog open={goalModalOpen} onOpenChange={setGoalModalOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" variant="outline" className="border-zinc-800">
+              <Button size="sm" variant="secondary">
                 <Plus className="mr-1.5 h-4 w-4" />
                 New Goal
               </Button>
             </DialogTrigger>
-            <DialogContent className="border-zinc-800 bg-zinc-950 text-zinc-100">
+            <DialogContent className="border-border bg-card text-foreground">
               <DialogHeader>
                 <DialogTitle>Create Goal</DialogTitle>
                 <DialogDescription>
@@ -185,7 +187,6 @@ export function GoalsView({
                     onChange={(e) => setGoalTitle(e.target.value)}
                     placeholder="Launch side project"
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -196,7 +197,6 @@ export function GoalsView({
                       value={goalCategory}
                       onChange={(e) => setGoalCategory(e.target.value)}
                       required
-                      className="bg-zinc-900 border-zinc-800"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -206,7 +206,6 @@ export function GoalsView({
                       type="date"
                       value={goalTarget}
                       onChange={(e) => setGoalTarget(e.target.value)}
-                      className="bg-zinc-900 border-zinc-800"
                     />
                   </div>
                 </div>
@@ -218,7 +217,6 @@ export function GoalsView({
                     value={goalMilestones}
                     onChange={(e) => setGoalMilestones(e.target.value)}
                     placeholder={"Design architecture\nShip MVP\nGet 10 beta users"}
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <Button type="submit" className="w-full" disabled={isPending}>
@@ -231,12 +229,12 @@ export function GoalsView({
 
           <Dialog open={habitModalOpen} onOpenChange={setHabitModalOpen}>
             <DialogTrigger asChild>
-              <Button size="sm">
+              <Button size="sm" variant="success">
                 <Plus className="mr-1.5 h-4 w-4" />
                 New Habit
               </Button>
             </DialogTrigger>
-            <DialogContent className="border-zinc-800 bg-zinc-950 text-zinc-100">
+            <DialogContent className="border-border bg-card text-foreground">
               <DialogHeader>
                 <DialogTitle>Add Daily Habit</DialogTitle>
                 <DialogDescription>
@@ -252,7 +250,6 @@ export function GoalsView({
                     onChange={(e) => setHabitName(e.target.value)}
                     placeholder="Meditate 10 minutes"
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -262,10 +259,9 @@ export function GoalsView({
                     value={habitCategory}
                     onChange={(e) => setHabitCategory(e.target.value)}
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
-                <Button type="submit" className="w-full" disabled={isPending}>
+                <Button type="submit" variant="success" className="w-full" disabled={isPending}>
                   {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Create Habit
                 </Button>
@@ -279,7 +275,7 @@ export function GoalsView({
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Goals */}
         <div className="space-y-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             Goals &amp; Milestones ({goals.length})
           </h2>
           {goals.map((goal) => {
@@ -290,11 +286,11 @@ export function GoalsView({
             const pct = total ? Math.round((doneCount / total) * 100) : 0;
 
             return (
-              <Card key={goal.id} className="border-zinc-800 bg-zinc-900/60">
+              <Card key={goal.id} className="border-border bg-card shadow-xs">
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <CardTitle className="text-base">{goal.title}</CardTitle>
+                      <CardTitle className="text-base text-foreground">{goal.title}</CardTitle>
                       <CardDescription>
                         {goal.category}
                         {goal.targetDate
@@ -310,8 +306,8 @@ export function GoalsView({
                     <Badge
                       className={
                         goal.status === "COMPLETED"
-                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                          : "bg-zinc-800 text-zinc-200"
+                          ? "bg-emerald-100 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30"
+                          : "bg-sky-100 text-sky-700 border border-sky-200 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/30"
                       }
                     >
                       {pct}%
@@ -319,7 +315,7 @@ export function GoalsView({
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
                     <div
                       className="h-full bg-emerald-500 rounded-full transition-all"
                       style={{ width: `${pct}%` }}
@@ -337,18 +333,18 @@ export function GoalsView({
                             router.refresh();
                           });
                         }}
-                        className="w-full flex items-center gap-2 text-left text-xs hover:text-zinc-100 py-0.5"
+                        className="w-full flex items-center gap-2 text-left text-xs hover:text-foreground py-0.5"
                       >
                         {m.isCompleted ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         ) : (
-                          <Circle className="h-4 w-4 text-zinc-500 shrink-0" />
+                          <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
                         )}
                         <span
                           className={
                             m.isCompleted
-                              ? "line-through text-zinc-500"
-                              : "text-zinc-200"
+                              ? "line-through text-muted-foreground"
+                              : "text-foreground"
                           }
                         >
                           {m.title}
@@ -382,7 +378,7 @@ export function GoalsView({
                         }))
                       }
                       placeholder="Add milestone..."
-                      className="h-7 text-xs bg-zinc-950 border-zinc-800"
+                      className="h-7 text-xs bg-card border-border"
                     />
                     <Button type="submit" size="sm" className="h-7 px-2.5 text-xs">
                       Add
@@ -396,17 +392,17 @@ export function GoalsView({
 
         {/* 7-Day Interactive Habit Grid */}
         <div className="space-y-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             7-Day Habit Tracker ({habits.length})
           </h2>
-          <Card className="border-zinc-800 bg-zinc-900/60">
+          <Card className="border-border bg-card shadow-xs">
             <CardContent className="p-4 space-y-4">
-              <div className="grid grid-cols-[1fr_repeat(7,2rem)] items-center gap-1.5 text-[11px] text-zinc-500 border-b border-zinc-800 pb-2">
+              <div className="grid grid-cols-[1fr_repeat(7,2rem)] items-center gap-1.5 text-[11px] text-muted-foreground border-b border-border pb-2">
                 <span>Habit</span>
                 {last7Days.map((d) => (
                   <div key={d.key} className="text-center leading-tight">
                     <p>{d.label}</p>
-                    <p className="text-zinc-300 font-medium">{d.dayNum}</p>
+                    <p className="text-foreground font-semibold">{d.dayNum}</p>
                   </div>
                 ))}
               </div>
@@ -419,12 +415,12 @@ export function GoalsView({
                     className="grid grid-cols-[1fr_repeat(7,2rem)] items-center gap-1.5"
                   >
                     <div className="min-w-0 pr-2">
-                      <p className="text-sm font-medium text-zinc-100 truncate">
+                      <p className="text-sm font-medium text-foreground truncate">
                         {habit.name}
                       </p>
-                      <div className="flex items-center gap-2 text-[11px] text-zinc-400 mt-0.5">
-                        <span className="inline-flex items-center gap-1 text-emerald-400">
-                          <Flame className="h-3 w-3" />
+                      <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
+                        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+                          <Flame className="h-3 w-3 text-orange-500 dark:text-orange-400" />
                           {habit.currentStreak}d
                         </span>
                         <span>Best {habit.bestStreak}d</span>
@@ -450,8 +446,8 @@ export function GoalsView({
                           title={`${habit.name} — ${d.key}`}
                           className={`h-8 w-8 rounded-md border flex items-center justify-center transition ${
                             done
-                              ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300"
-                              : "bg-zinc-950 border-zinc-800 text-zinc-600 hover:border-zinc-600"
+                              ? "bg-emerald-500 border-emerald-600 text-white shadow-2xs dark:bg-emerald-500/25 dark:border-emerald-500/50 dark:text-emerald-300"
+                              : "bg-muted/50 border-border text-muted-foreground hover:border-emerald-300 hover:bg-emerald-50 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10"
                           }`}
                         >
                           {done && <Check className="h-4 w-4" />}
@@ -467,10 +463,12 @@ export function GoalsView({
       </div>
 
       {/* Achievements Showcase */}
-      <Card className="border-zinc-800 bg-zinc-900/60">
+      <Card className="border-border bg-card shadow-xs">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-amber-400" />
+          <CardTitle className="flex items-center gap-2 text-foreground">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
+              <Trophy className="h-4 w-4" />
+            </span>
             Achievements Showcase ({unlockedAchievements.length}/
             {badgeCatalog.length})
           </CardTitle>
@@ -487,25 +485,25 @@ export function GoalsView({
                 key={badge.code}
                 className={`rounded-lg border p-3.5 space-y-1.5 ${
                   unlocked
-                    ? "border-amber-500/30 bg-amber-500/5"
-                    : "border-zinc-800 bg-zinc-950/50 opacity-60"
+                    ? "border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/60 dark:border-amber-500/30 dark:from-amber-500/10 dark:to-orange-500/5"
+                    : "border-border bg-muted/40 opacity-65"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-zinc-100">
+                  <span className="text-sm font-semibold text-foreground">
                     {badge.title}
                   </span>
                   {unlocked ? (
-                    <Trophy className="h-4 w-4 text-amber-400 shrink-0" />
+                    <Trophy className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
                   ) : (
-                    <Lock className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
+                    <Lock className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                   )}
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-muted-foreground leading-relaxed">
                   {badge.description}
                 </p>
                 {unlocked && (
-                  <p className="text-[10px] text-amber-300/80 pt-1">
+                  <p className="text-[10px] font-medium text-amber-700 dark:text-amber-300/80 pt-1">
                     Unlocked{" "}
                     {new Date(unlocked.unlockedAt).toLocaleDateString("en-US", {
                       month: "short",

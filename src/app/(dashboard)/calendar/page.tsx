@@ -45,7 +45,7 @@ export default function CalendarPage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">Loading calendar...</div>
+        <div className="text-sm text-muted-foreground py-8">Loading calendar...</div>
       }
     >
       <CalendarContent />

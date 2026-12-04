@@ -192,12 +192,12 @@ export function QuickCreateModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" className="gap-1.5">
+        <Button size="sm" variant="warm" className="gap-1.5 font-medium">
           <Plus className="h-4 w-4" />
           <span className="hidden sm:inline">Quick Create</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg border-zinc-800 bg-zinc-950 text-zinc-100">
+      <DialogContent className="sm:max-w-lg border-border bg-card text-foreground">
         <DialogHeader>
           <DialogTitle>Quick Create</DialogTitle>
           <DialogDescription>
@@ -206,13 +206,13 @@ export function QuickCreateModal({
         </DialogHeader>
 
         {error && (
-          <div className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+          <div className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-300">
             {error}
           </div>
         )}
 
         <Tabs value={tab} onValueChange={(v) => setTab(v as QuickCreateTab)}>
-          <TabsList className="grid w-full grid-cols-4 bg-zinc-900">
+          <TabsList className="grid w-full grid-cols-4 bg-muted">
             <TabsTrigger value="task">Task</TabsTrigger>
             <TabsTrigger value="schedule">Schedule</TabsTrigger>
             <TabsTrigger value="expense">Expense</TabsTrigger>
@@ -242,17 +242,16 @@ export function QuickCreateModal({
                   onChange={(e) => setTaskTitle(e.target.value)}
                   placeholder="Review Q4 sprint milestones"
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div className="space-y-1.5">
                   <Label>Priority</Label>
                   <Select value={taskPriority} onValueChange={setTaskPriority}>
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       <SelectItem value="LOW">Low</SelectItem>
                       <SelectItem value="MEDIUM">Medium</SelectItem>
                       <SelectItem value="HIGH">High</SelectItem>
@@ -263,10 +262,10 @@ export function QuickCreateModal({
                 <div className="space-y-1.5">
                   <Label>Mode</Label>
                   <Select value={taskMode} onValueChange={setTaskMode}>
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       <SelectItem value="GENERAL">General</SelectItem>
                       <SelectItem value="WORK">Work</SelectItem>
                       <SelectItem value="STUDY">Study</SelectItem>
@@ -281,7 +280,6 @@ export function QuickCreateModal({
                     min={5}
                     value={taskDuration}
                     onChange={(e) => setTaskDuration(e.target.value)}
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
@@ -293,10 +291,9 @@ export function QuickCreateModal({
                   onChange={(e) => setTaskNotes(e.target.value)}
                   rows={2}
                   placeholder="Optional details..."
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={submitting}>
+              <Button type="submit" variant="success" className="w-full" disabled={submitting}>
                 {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create Task
               </Button>
@@ -305,13 +302,13 @@ export function QuickCreateModal({
 
           <TabsContent value="schedule" className="mt-4">
             {schedulePreviewConflicts.length > 0 && (
-              <div className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-200">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/10 p-2.5 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900 dark:text-amber-200">
+                  <AlertTriangle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                   Conflict Warning ({schedulePreviewConflicts.length})
                 </div>
                 {schedulePreviewConflicts.map((c) => (
-                  <p key={c.id} className="text-[11px] text-amber-300/90">
+                  <p key={c.id} className="text-[11px] text-amber-800 dark:text-amber-300/90">
                     • {c.message}
                   </p>
                 ))}
@@ -340,17 +337,16 @@ export function QuickCreateModal({
                   onChange={(e) => setSchedTitle(e.target.value)}
                   placeholder="Product sync or doctor appointment"
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1.5">
                   <Label>Category</Label>
                   <Select value={schedCategory} onValueChange={setSchedCategory}>
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       <SelectItem value="APPOINTMENT">Appointment</SelectItem>
                       <SelectItem value="CLASS">Class</SelectItem>
                       <SelectItem value="WORK">Work</SelectItem>
@@ -371,7 +367,6 @@ export function QuickCreateModal({
                     min={0}
                     value={schedTravel}
                     onChange={(e) => setSchedTravel(e.target.value)}
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
@@ -384,7 +379,6 @@ export function QuickCreateModal({
                     value={schedStart}
                     onChange={(e) => setSchedStart(e.target.value)}
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -395,7 +389,6 @@ export function QuickCreateModal({
                     value={schedEnd}
                     onChange={(e) => setSchedEnd(e.target.value)}
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
@@ -406,7 +399,6 @@ export function QuickCreateModal({
                   value={schedLocation}
                   onChange={(e) => setSchedLocation(e.target.value)}
                   placeholder="HQ Studio B / Downtown"
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <Button type="submit" className="w-full" disabled={submitting}>
@@ -442,7 +434,6 @@ export function QuickCreateModal({
                     onChange={(e) => setExpAmount(e.target.value)}
                     placeholder="24.50"
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -453,17 +444,16 @@ export function QuickCreateModal({
                     value={expDate}
                     onChange={(e) => setExpDate(e.target.value)}
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
               <div className="space-y-1.5">
                 <Label>Category</Label>
                 <Select value={expCategory} onValueChange={setExpCategory}>
-                  <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                  <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-zinc-950 border-zinc-800">
+                  <SelectContent>
                     <SelectItem value="Food & Dining">Food &amp; Dining</SelectItem>
                     <SelectItem value="Transport">Transport</SelectItem>
                     <SelectItem value="Events & Social">Events &amp; Social</SelectItem>
@@ -479,10 +469,9 @@ export function QuickCreateModal({
                   value={expDesc}
                   onChange={(e) => setExpDesc(e.target.value)}
                   placeholder="Coffee & lunch"
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={submitting}>
+              <Button type="submit" className="w-full bg-teal-600 text-white hover:bg-teal-700" disabled={submitting}>
                 {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Log Expense
               </Button>
@@ -511,17 +500,16 @@ export function QuickCreateModal({
                   onChange={(e) => setJournalTitle(e.target.value)}
                   placeholder="Evening reflection"
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1.5">
                   <Label>Mood Score (1–5)</Label>
                   <Select value={journalMood} onValueChange={setJournalMood}>
-                    <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       <SelectItem value="1">1 — Drained</SelectItem>
                       <SelectItem value="2">2 — Low</SelectItem>
                       <SelectItem value="3">3 — Neutral</SelectItem>
@@ -538,7 +526,6 @@ export function QuickCreateModal({
                     onChange={(e) => setJournalMoodLabel(e.target.value)}
                     placeholder="Focused"
                     required
-                    className="bg-zinc-900 border-zinc-800"
                   />
                 </div>
               </div>
@@ -551,10 +538,9 @@ export function QuickCreateModal({
                   rows={3}
                   placeholder="What went well today?"
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={submitting}>
+              <Button type="submit" variant="warm" className="w-full" disabled={submitting}>
                 {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Entry
               </Button>

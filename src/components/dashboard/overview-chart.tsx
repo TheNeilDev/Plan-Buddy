@@ -9,6 +9,7 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
+import { useTheme } from "@/components/theme-provider";
 
 export interface DailyActivityPoint {
   day: string;
@@ -17,44 +18,48 @@ export interface DailyActivityPoint {
 }
 
 export function OverviewChart({ data }: { data: DailyActivityPoint[] }) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#334155" : "#e2e8f0"} vertical={false} />
           <XAxis
             dataKey="day"
-            stroke="#71717a"
+            stroke={isDark ? "#94a3b8" : "#64748b"}
             fontSize={12}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
-            stroke="#71717a"
+            stroke={isDark ? "#94a3b8" : "#64748b"}
             fontSize={12}
             tickLine={false}
             axisLine={false}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#09090b",
-              borderColor: "#27272a",
-              borderRadius: "8px",
-              color: "#f4f4f5",
+              backgroundColor: isDark ? "#0f172a" : "#ffffff",
+              borderColor: isDark ? "#334155" : "#e2e8f0",
+              borderRadius: "10px",
+              color: isDark ? "#f8fafc" : "#0f172a",
               fontSize: "12px",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
             }}
           />
           <Bar
             dataKey="habitsDone"
             name="Habits Completed"
-            fill="#34d399"
-            radius={[4, 4, 0, 0]}
+            fill="#10b981"
+            radius={[6, 6, 0, 0]}
           />
           <Bar
             dataKey="expenses"
             name="Spend ($)"
-            fill="#60a5fa"
-            radius={[4, 4, 0, 0]}
+            fill={isDark ? "#38bdf8" : "#2573b8"}
+            radius={[6, 6, 0, 0]}
           />
         </BarChart>
       </ResponsiveContainer>

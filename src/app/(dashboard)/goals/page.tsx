@@ -93,7 +93,7 @@ export default function GoalsPage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">
+        <div className="text-sm text-muted-foreground py-8">
           Loading goals &amp; habits...
         </div>
       }

@@ -32,6 +32,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useTheme } from "@/components/theme-provider";
 
 export interface JournalEntryDTO {
   id: string;
@@ -58,6 +59,8 @@ const MOOD_PRESETS = [
 
 export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
   const router = useRouter();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [isPending, startTransition] = useTransition();
 
   const [moodScore, setMoodScore] = useState(4);
@@ -106,28 +109,30 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 flex items-center gap-2">
-            <BookOpen className="h-6 w-6 text-violet-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400">
+              <BookOpen className="h-5 w-5" />
+            </span>
             Mood Journal &amp; Notes
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground mt-1">
             Track daily mood scores, reflections &amp; event-linked takeaways
           </p>
         </div>
         <Badge
           variant="outline"
-          className="border-zinc-800 text-zinc-200 px-3 py-1 w-fit"
+          className="border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300 px-3 py-1 w-fit font-medium"
         >
-          <Smile className="mr-1.5 h-3.5 w-3.5 text-violet-400" />
+          <Smile className="mr-1.5 h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
           Avg Mood: {avgMood} / 5
         </Badge>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">
         {/* Mood Entry Composer */}
-        <Card className="lg:col-span-2 border-zinc-800 bg-zinc-900/60">
+        <Card className="lg:col-span-2 border-border bg-card shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base">Log Daily Reflection</CardTitle>
+            <CardTitle className="text-base text-foreground">Log Daily Reflection</CardTitle>
             <CardDescription>Select mood (1–5) and capture notes</CardDescription>
           </CardHeader>
           <CardContent>
@@ -145,8 +150,8 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                       }}
                       className={`rounded-md border py-2 text-center transition ${
                         moodScore === m.score
-                          ? "border-violet-500 bg-violet-500/20 text-violet-200"
-                          : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700"
+                          ? "border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-500 dark:bg-amber-500/20 dark:text-amber-200 shadow-2xs"
+                          : "border-border bg-muted/50 text-muted-foreground hover:border-amber-300 hover:bg-amber-50 dark:hover:bg-amber-500/10"
                       }`}
                     >
                       <p className="text-sm font-bold">{m.score}</p>
@@ -164,7 +169,7 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                     value={moodLabel}
                     onChange={(e) => setMoodLabel(e.target.value)}
                     required
-                    className="bg-zinc-950 border-zinc-800 text-xs"
+                    className="bg-card border-border text-xs"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -173,10 +178,10 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                     value={scheduleItemId}
                     onValueChange={setScheduleItemId}
                   >
-                    <SelectTrigger className="bg-zinc-950 border-zinc-800 text-xs">
+                    <SelectTrigger className="bg-card border-border text-xs">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-zinc-950 border-zinc-800">
+                    <SelectContent>
                       <SelectItem value="NONE">General reflection</SelectItem>
                       {scheduleOptions.map((ev) => (
                         <SelectItem key={ev.id} value={ev.id}>
@@ -196,7 +201,6 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Key takeaway from today..."
                   required
-                  className="bg-zinc-950 border-zinc-800"
                 />
               </div>
 
@@ -209,11 +213,10 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="What went well? What would you adjust tomorrow?"
                   required
-                  className="bg-zinc-950 border-zinc-800"
                 />
               </div>
 
-              <Button type="submit" className="w-full" disabled={isPending}>
+              <Button type="submit" variant="warm" className="w-full" disabled={isPending}>
                 {isPending ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : (
@@ -226,9 +229,9 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
         </Card>
 
         {/* Mood Trend Line Chart */}
-        <Card className="lg:col-span-3 border-zinc-800 bg-zinc-900/60">
+        <Card className="lg:col-span-3 border-border bg-card shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base">Mood Trend</CardTitle>
+            <CardTitle className="text-base text-foreground">Mood Trend</CardTitle>
             <CardDescription>1–5 daily energy &amp; focus trajectory</CardDescription>
           </CardHeader>
           <CardContent>
@@ -240,12 +243,12 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                 >
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    stroke="#27272a"
+                    stroke={isDark ? "#334155" : "#e2e8f0"}
                     vertical={false}
                   />
                   <XAxis
                     dataKey="day"
-                    stroke="#71717a"
+                    stroke={isDark ? "#94a3b8" : "#64748b"}
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
@@ -253,27 +256,28 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                   <YAxis
                     domain={[1, 5]}
                     ticks={[1, 2, 3, 4, 5]}
-                    stroke="#71717a"
+                    stroke={isDark ? "#94a3b8" : "#64748b"}
                     fontSize={12}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#09090b",
-                      borderColor: "#27272a",
-                      borderRadius: "8px",
-                      color: "#f4f4f5",
+                      backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                      borderColor: isDark ? "#334155" : "#e2e8f0",
+                      borderRadius: "10px",
+                      color: isDark ? "#f8fafc" : "#0f172a",
                       fontSize: "12px",
+                      boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
                     }}
                   />
                   <Line
                     type="monotone"
                     dataKey="mood"
                     name="Mood (1-5)"
-                    stroke="#a78bfa"
+                    stroke="#ea7b24"
                     strokeWidth={2.5}
-                    dot={{ r: 4, fill: "#a78bfa" }}
+                    dot={{ r: 4, fill: "#ea7b24" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -285,11 +289,11 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
       {/* Entries */}
       <div className="grid gap-4">
         {entries.map((entry) => (
-          <Card key={entry.id} className="border-zinc-800 bg-zinc-900/60">
+          <Card key={entry.id} className="border-border bg-card shadow-xs">
             <CardHeader className="pb-2">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <CardTitle className="text-base">{entry.title}</CardTitle>
+                  <CardTitle className="text-base text-foreground">{entry.title}</CardTitle>
                   <CardDescription>
                     {new Date(entry.date).toLocaleDateString("en-US", {
                       weekday: "short",
@@ -303,7 +307,7 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Badge className="bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                  <Badge className="bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                     {entry.moodLabel} ({entry.moodScore}/5)
                   </Badge>
                   <button
@@ -315,7 +319,7 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
                         router.refresh();
                       });
                     }}
-                    className="text-zinc-600 hover:text-red-400"
+                    className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                     title="Delete entry"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -324,7 +328,7 @@ export function JournalView({ entries, scheduleOptions }: JournalViewProps) {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-zinc-300 leading-relaxed">
+              <p className="text-sm text-foreground leading-relaxed">
                 {entry.content}
               </p>
             </CardContent>

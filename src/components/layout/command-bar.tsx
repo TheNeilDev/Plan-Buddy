@@ -40,13 +40,13 @@ export function CommandBar({ onOpenQuickCreate }: CommandBarProps) {
       <Button
         variant="outline"
         onClick={() => setOpen(true)}
-        className="w-full max-w-sm justify-between border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 font-normal"
+        className="w-full max-w-sm justify-between border-border bg-muted/60 text-muted-foreground hover:bg-sky-50/70 hover:border-sky-200 hover:text-foreground dark:hover:bg-slate-800/80 dark:hover:border-slate-700 font-normal"
       >
         <span className="inline-flex items-center gap-2 truncate">
-          <Search className="h-4 w-4 shrink-0" />
+          <Search className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
           <span className="truncate">Jump to module or quick action...</span>
         </span>
-        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border border-zinc-700 bg-zinc-800 px-1.5 font-mono text-[10px] font-medium text-zinc-300">
+        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-card px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
           Ctrl K
         </kbd>
       </Button>
@@ -66,9 +66,9 @@ export function CommandBar({ onOpenQuickCreate }: CommandBarProps) {
                     router.push(item.href);
                   }}
                 >
-                  <Icon className="mr-2 h-4 w-4 text-zinc-400" />
+                  <Icon className={`mr-2 h-4 w-4 ${item.iconColor}`} />
                   <span>{item.title}</span>
-                  <span className="ml-auto text-xs text-zinc-500">
+                  <span className="ml-auto text-xs text-muted-foreground">
                     {item.href}
                   </span>
                 </CommandItem>
@@ -83,7 +83,7 @@ export function CommandBar({ onOpenQuickCreate }: CommandBarProps) {
                 onOpenQuickCreate("task");
               }}
             >
-              <PlusCircle className="mr-2 h-4 w-4 text-zinc-400" />
+              <PlusCircle className="mr-2 h-4 w-4 text-emerald-600" />
               <span>New Task</span>
             </CommandItem>
             <CommandItem
@@ -92,7 +92,7 @@ export function CommandBar({ onOpenQuickCreate }: CommandBarProps) {
                 onOpenQuickCreate("schedule");
               }}
             >
-              <PlusCircle className="mr-2 h-4 w-4 text-zinc-400" />
+              <PlusCircle className="mr-2 h-4 w-4 text-sky-600" />
               <span>New Schedule Event</span>
             </CommandItem>
             <CommandItem
@@ -101,7 +101,7 @@ export function CommandBar({ onOpenQuickCreate }: CommandBarProps) {
                 onOpenQuickCreate("expense");
               }}
             >
-              <PlusCircle className="mr-2 h-4 w-4 text-zinc-400" />
+              <PlusCircle className="mr-2 h-4 w-4 text-teal-600" />
               <span>Log Expense</span>
             </CommandItem>
             <CommandItem
@@ -110,7 +110,7 @@ export function CommandBar({ onOpenQuickCreate }: CommandBarProps) {
                 onOpenQuickCreate("journal");
               }}
             >
-              <PlusCircle className="mr-2 h-4 w-4 text-zinc-400" />
+              <PlusCircle className="mr-2 h-4 w-4 text-amber-600" />
               <span>Write Journal Entry</span>
             </CommandItem>
           </CommandGroup>

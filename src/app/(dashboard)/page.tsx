@@ -172,18 +172,18 @@ async function DashboardContent() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Welcome back, {user.name.split(" ")[0]}
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground">
             Work window {user.workingHoursStart}–{user.workingHoursEnd} • Default
             commute: {user.defaultCommuteMode}
           </p>
         </div>
         {conflicts.length > 0 && (
           <Link href="/planner">
-            <Badge className="bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 px-3 py-1">
-              <AlertTriangle className="mr-1.5 h-3.5 w-3.5" />
+            <Badge className="bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 dark:hover:bg-amber-500/25 px-3 py-1">
+              <AlertTriangle className="mr-1.5 h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
               {conflicts.length} schedule conflict
               {conflicts.length > 1 ? "s" : ""} detected
             </Badge>
@@ -193,70 +193,78 @@ async function DashboardContent() {
 
       {/* KPI Row */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-sky-200/80 bg-gradient-to-br from-white to-sky-50/70 dark:border-sky-500/30 dark:from-card dark:to-sky-950/30 shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
               Today&apos;s Events
             </CardTitle>
-            <CalendarDays className="h-4 w-4 text-sky-400" />
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400">
+              <CalendarDays className="h-4 w-4" />
+            </span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-zinc-50">
+            <div className="text-2xl font-bold text-foreground">
               {todaysEvents.length}
             </div>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {upcomingSchedule.length} total in next 7 days
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-indigo-200/80 bg-gradient-to-br from-white to-indigo-50/70 dark:border-indigo-500/30 dark:from-card dark:to-indigo-950/30 shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
               High-Priority Tasks
             </CardTitle>
-            <CheckSquare className="h-4 w-4 text-indigo-400" />
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400">
+              <CheckSquare className="h-4 w-4" />
+            </span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-zinc-50">
+            <div className="text-2xl font-bold text-foreground">
               {highPriorityTasks.length}
             </div>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {openTasks.length} total open tasks
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/70 dark:border-emerald-500/30 dark:from-card dark:to-emerald-950/30 shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
               Active Habit Streaks
             </CardTitle>
-            <Flame className="h-4 w-4 text-emerald-400" />
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
+              <Flame className="h-4 w-4" />
+            </span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-zinc-50">
+            <div className="text-2xl font-bold text-foreground">
               {maxStreak} days top
             </div>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {habits.filter((h) => h.currentStreak > 0).length} of{" "}
               {habits.length} habits active
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-orange-200/80 bg-gradient-to-br from-white to-orange-50/70 dark:border-orange-500/30 dark:from-card dark:to-orange-950/30 shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
               Monthly Budget Left
             </CardTitle>
-            <Wallet className="h-4 w-4 text-amber-400" />
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400">
+              <Wallet className="h-4 w-4" />
+            </span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-zinc-50">
+            <div className="text-2xl font-bold text-foreground">
               ${budgetRemaining.toFixed(0)}
             </div>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               ${totalMonthSpent.toFixed(2)} spent of $
               {totalMonthBudget.toFixed(0)}
             </p>
@@ -266,10 +274,10 @@ async function DashboardContent() {
 
       {/* Today's Timeline + Smart Suggestions */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-card shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base">
+              <CardTitle className="text-base text-foreground">
                 Today&apos;s Timeline &amp; Alerts
               </CardTitle>
               <CardDescription>
@@ -278,7 +286,7 @@ async function DashboardContent() {
             </div>
             <Link
               href="/calendar"
-              className="text-xs text-zinc-400 hover:text-zinc-100"
+              className="text-xs font-medium text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 hover:underline"
             >
               Full Calendar →
             </Link>
@@ -287,9 +295,9 @@ async function DashboardContent() {
             {conflicts.slice(0, 2).map((c) => (
               <div
                 key={c.id}
-                className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-200 flex items-start gap-2"
+                className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200 flex items-start gap-2"
               >
-                <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <span>{c.message}</span>
               </div>
             ))}
@@ -298,15 +306,15 @@ async function DashboardContent() {
               (item) => (
                 <div
                   key={item.id}
-                  className="flex items-start justify-between gap-3 rounded-lg border border-zinc-800/80 bg-zinc-950/60 p-3"
+                  className="flex items-start justify-between gap-3 rounded-lg border border-border bg-muted/40 p-3"
                 >
                   <div className="space-y-1 min-w-0">
-                    <p className="text-sm font-medium text-zinc-100 truncate">
+                    <p className="text-sm font-medium text-foreground truncate">
                       {item.title}
                     </p>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
+                        <Clock className="h-3 w-3 text-sky-600 dark:text-sky-400" />
                         {item.startTime.toLocaleDateString("en-US", {
                           month: "short",
                           day: "numeric",
@@ -318,7 +326,7 @@ async function DashboardContent() {
                       </span>
                       {item.locationName && (
                         <span className="inline-flex items-center gap-1 truncate">
-                          <MapPin className="h-3 w-3" />
+                          <MapPin className="h-3 w-3 text-orange-500 dark:text-orange-400" />
                           {item.locationName}
                         </span>
                       )}
@@ -326,7 +334,7 @@ async function DashboardContent() {
                   </div>
                   <Badge
                     variant="outline"
-                    className="border-zinc-700 text-[10px] text-zinc-300 shrink-0"
+                    className="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300 text-[10px] shrink-0"
                   >
                     {item.category}
                   </Badge>
@@ -341,9 +349,9 @@ async function DashboardContent() {
 
       {/* Analytics + Upcoming Birthdays & Achievements */}
       <div className="grid gap-6 lg:grid-cols-7">
-        <Card className="lg:col-span-4 border-zinc-800 bg-zinc-900/60">
+        <Card className="lg:col-span-4 border-border bg-card shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base">7-Day Momentum &amp; Spend</CardTitle>
+            <CardTitle className="text-base text-foreground">7-Day Momentum &amp; Spend</CardTitle>
             <CardDescription>
               Daily completed habits alongside logged expenses
             </CardDescription>
@@ -354,32 +362,34 @@ async function DashboardContent() {
         </Card>
 
         <div className="lg:col-span-3 space-y-6">
-          <Card className="border-zinc-800 bg-zinc-900/60">
+          <Card className="border-border bg-card shadow-xs">
             <CardHeader className="pb-3 flex flex-row items-center justify-between">
-              <CardTitle className="text-base flex items-center gap-2">
-                <Cake className="h-4 w-4 text-pink-400" />
+              <CardTitle className="text-base flex items-center gap-2 text-foreground">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-pink-100 text-pink-600 dark:bg-pink-500/20 dark:text-pink-400">
+                  <Cake className="h-4 w-4" />
+                </span>
                 Upcoming Birthdays
               </CardTitle>
               <Link
                 href="/people"
-                className="text-xs text-zinc-400 hover:text-zinc-100"
+                className="text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 hover:underline"
               >
                 People →
               </Link>
             </CardHeader>
             <CardContent className="space-y-2">
               {upcomingBirthdays.length === 0 ? (
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-muted-foreground">
                   No birthdays in the next 45 days.
                 </p>
               ) : (
                 upcomingBirthdays.map((b) => (
                   <div
                     key={b.id}
-                    className="flex items-center justify-between rounded-md border border-zinc-800/80 bg-zinc-950/60 px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-md border border-border bg-muted/40 px-3 py-2 text-xs"
                   >
-                    <span className="font-medium text-zinc-200">{b.name}</span>
-                    <Badge className="bg-pink-500/15 text-pink-300 border border-pink-500/30">
+                    <span className="font-medium text-foreground">{b.name}</span>
+                    <Badge className="bg-pink-100 text-pink-700 border border-pink-200 dark:bg-pink-500/20 dark:text-pink-300 dark:border-pink-500/30">
                       {b.daysUntil === 0 ? "Today!" : `in ${b.daysUntil}d`}
                     </Badge>
                   </div>
@@ -388,15 +398,17 @@ async function DashboardContent() {
             </CardContent>
           </Card>
 
-          <Card className="border-zinc-800 bg-zinc-900/60">
+          <Card className="border-border bg-card shadow-xs">
             <CardHeader className="pb-3 flex flex-row items-center justify-between">
-              <CardTitle className="text-base flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-amber-400" />
+              <CardTitle className="text-base flex items-center gap-2 text-foreground">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
+                  <Trophy className="h-4 w-4" />
+                </span>
                 Recent Badges
               </CardTitle>
               <Link
                 href="/goals"
-                className="text-xs text-zinc-400 hover:text-zinc-100"
+                className="text-xs font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 hover:underline"
               >
                 All Badges →
               </Link>
@@ -405,12 +417,12 @@ async function DashboardContent() {
               {achievements.slice(0, 3).map((ach) => (
                 <div
                   key={ach.id}
-                  className="rounded-md border border-zinc-800/80 bg-zinc-950/60 px-3 py-2"
+                  className="rounded-md border border-amber-200/70 bg-amber-50/50 dark:border-amber-500/30 dark:bg-amber-500/10 px-3 py-2"
                 >
-                  <p className="text-xs font-medium text-zinc-100">
+                  <p className="text-xs font-semibold text-foreground">
                     {ach.title}
                   </p>
-                  <p className="text-[11px] text-zinc-400">{ach.description}</p>
+                  <p className="text-[11px] text-muted-foreground">{ach.description}</p>
                 </div>
               ))}
             </CardContent>
@@ -425,7 +437,7 @@ export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">Loading dashboard...</div>
+        <div className="text-sm text-muted-foreground py-8">Loading dashboard...</div>
       }
     >
       <DashboardContent />

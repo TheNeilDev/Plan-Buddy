@@ -89,11 +89,11 @@ export function NotificationBell() {
           variant="outline"
           size="icon"
           aria-label="Notifications and reminders"
-          className="relative border-zinc-800 bg-zinc-900/80 hover:bg-zinc-800"
+          className="relative border-border bg-card hover:bg-amber-50 hover:border-amber-200 dark:hover:bg-slate-800 dark:hover:border-slate-700"
         >
-          <Bell className="h-4 w-4 text-zinc-200" />
+          <Bell className="h-4 w-4 text-foreground" />
           {badgeCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-zinc-950">
+            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white shadow-2xs">
               {badgeCount > 9 ? "9+" : badgeCount}
             </span>
           )}
@@ -101,17 +101,17 @@ export function NotificationBell() {
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-80 sm:w-96 border-zinc-800 bg-zinc-950 p-0 text-zinc-100"
+        className="w-80 sm:w-96 border-border bg-popover p-0 text-popover-foreground shadow-lg"
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/40">
           <div>
-            <p className="text-sm font-semibold">Reminders &amp; Alerts</p>
-            <p className="text-xs text-zinc-400">
+            <p className="text-sm font-semibold text-foreground">Reminders &amp; Alerts</p>
+            <p className="text-xs text-muted-foreground">
               Live schedule reminders &amp; conflict checks
             </p>
           </div>
           {badgeCount > 0 && (
-            <Badge variant="secondary" className="bg-zinc-800 text-zinc-200">
+            <Badge variant="secondary" className="bg-orange-100 text-orange-700 border-orange-200 dark:bg-orange-500/20 dark:text-orange-300 dark:border-orange-500/30">
               {badgeCount} active
             </Badge>
           )}
@@ -119,42 +119,42 @@ export function NotificationBell() {
 
         <ScrollArea className="max-h-80">
           {badgeCount === 0 ? (
-            <div className="py-10 text-center text-sm text-zinc-400">
+            <div className="py-10 text-center text-sm text-muted-foreground">
               All clear — no active reminders or conflicts.
             </div>
           ) : (
-            <div className="divide-y divide-zinc-800/80">
+            <div className="divide-y divide-border">
               {activeConflicts.map((conflict) => (
-                <div key={conflict.id} className="p-3.5 bg-amber-500/5 space-y-1.5">
+                <div key={conflict.id} className="p-3.5 bg-amber-50/70 dark:bg-amber-500/10 space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <AlertTriangle
                         className={`h-4 w-4 shrink-0 ${
                           conflict.severity === "HIGH"
-                            ? "text-red-400"
-                            : "text-amber-400"
+                            ? "text-rose-600 dark:text-rose-400"
+                            : "text-amber-600 dark:text-amber-400"
                         }`}
                       />
-                      <span className="text-xs font-semibold text-zinc-100">
+                      <span className="text-xs font-semibold text-foreground">
                         {conflict.title}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => dismissItem(conflict.id)}
-                      className="text-zinc-500 hover:text-zinc-200"
+                      className="text-muted-foreground hover:text-foreground"
                       title="Dismiss alert"
                     >
                       <Check className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     {conflict.message}
                   </p>
                   <Link
                     href="/planner"
                     onClick={() => setOpen(false)}
-                    className="inline-block text-[11px] font-medium text-amber-400 hover:underline"
+                    className="inline-block text-[11px] font-medium text-amber-700 dark:text-amber-400 hover:underline"
                   >
                     Inspect in Smart Planner →
                   </Link>
@@ -162,28 +162,28 @@ export function NotificationBell() {
               ))}
 
               {activeReminders.map((rem) => (
-                <div key={rem.id} className="p-3.5 space-y-1.5 hover:bg-zinc-900/50">
+                <div key={rem.id} className="p-3.5 space-y-1.5 hover:bg-muted/40">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <Clock
                         className={`h-4 w-4 shrink-0 ${
-                          rem.isUrgent ? "text-emerald-400" : "text-sky-400"
+                          rem.isUrgent ? "text-emerald-600 dark:text-emerald-400" : "text-sky-600 dark:text-sky-400"
                         }`}
                       />
-                      <span className="text-xs font-medium text-zinc-100 truncate">
+                      <span className="text-xs font-medium text-foreground truncate">
                         {rem.title}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => dismissItem(rem.id)}
-                      className="text-zinc-500 hover:text-zinc-200 shrink-0"
+                      className="text-muted-foreground hover:text-foreground shrink-0"
                       title="Acknowledge"
                     >
                       <Check className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                     <span>
                       {rem.minutesUntil === 0
                         ? "Starting now"
@@ -207,12 +207,12 @@ export function NotificationBell() {
           )}
         </ScrollArea>
 
-        <Separator className="bg-zinc-800" />
-        <div className="p-2 flex justify-between items-center">
+        <Separator className="bg-border" />
+        <div className="p-2 flex justify-between items-center bg-muted/30">
           <Button
             variant="ghost"
             size="sm"
-            className="text-xs text-zinc-400 hover:text-zinc-100"
+            className="text-xs text-muted-foreground hover:text-foreground"
             onClick={fetchAndApply}
           >
             Refresh
@@ -220,7 +220,7 @@ export function NotificationBell() {
           <Link
             href="/calendar"
             onClick={() => setOpen(false)}
-            className="text-xs text-zinc-300 hover:text-zinc-100 px-2 py-1"
+            className="text-xs font-medium text-primary hover:underline px-2 py-1"
           >
             View full calendar
           </Link>

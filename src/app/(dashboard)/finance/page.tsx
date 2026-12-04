@@ -101,7 +101,7 @@ export default function FinancePage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-zinc-400 py-8">Loading finance data...</div>
+        <div className="text-sm text-muted-foreground py-8">Loading finance data...</div>
       }
     >
       <FinanceContent />

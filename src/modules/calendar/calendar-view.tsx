@@ -69,15 +69,15 @@ interface CalendarViewProps {
 type ViewMode = "daily" | "weekly" | "monthly";
 
 const CATEGORY_COLORS: Record<ScheduleCategory, string> = {
-  APPOINTMENT: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-  CLASS: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
-  WORK: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  ERRAND: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  BIRTHDAY: "bg-pink-500/15 text-pink-300 border-pink-500/30",
-  MEETING: "bg-blue-500/15 text-blue-300 border-blue-500/30",
-  PARTY: "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30",
-  FESTIVAL: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  DEADLINE: "bg-red-500/15 text-red-300 border-red-500/30",
+  APPOINTMENT: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30",
+  CLASS: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30",
+  WORK: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30",
+  ERRAND: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30",
+  BIRTHDAY: "bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30",
+  MEETING: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30",
+  PARTY: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 dark:border-fuchsia-500/30",
+  FESTIVAL: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30",
+  DEADLINE: "bg-red-50 text-red-700 border-red-200 dark:bg-red-500/15 dark:text-red-300 dark:border-red-500/30",
 };
 
 function toLocalInputValue(d: Date): string {
@@ -336,23 +336,25 @@ export function CalendarView({
       {/* Header Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 flex items-center gap-2">
-            <CalendarDays className="h-6 w-6 text-sky-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400">
+              <CalendarDays className="h-5 w-5" />
+            </span>
             Life Calendar
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground mt-1">
             Daily, weekly &amp; monthly views with drag-and-drop rescheduling and
             live conflict checks
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5">
+          <div className="flex items-center rounded-lg border border-border bg-card p-0.5 shadow-2xs">
             {(["daily", "weekly", "monthly"] as ViewMode[]).map((m) => (
               <Button
                 key={m}
                 size="sm"
-                variant={view === m ? "secondary" : "ghost"}
+                variant={view === m ? "default" : "ghost"}
                 className="h-7 px-2.5 text-xs capitalize"
                 onClick={() => setView(m)}
               >
@@ -365,7 +367,7 @@ export function CalendarView({
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8 border-zinc-800 bg-zinc-900"
+              className="h-8 w-8 border-border bg-card"
               onClick={() => shiftAnchor(-1)}
               aria-label="Previous period"
             >
@@ -374,7 +376,7 @@ export function CalendarView({
             <Button
               variant="outline"
               size="sm"
-              className="h-8 border-zinc-800 bg-zinc-900 text-xs"
+              className="h-8 border-border bg-card text-xs"
               onClick={() => {
                 const now = new Date();
                 now.setHours(0, 0, 0, 0);
@@ -386,7 +388,7 @@ export function CalendarView({
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8 border-zinc-800 bg-zinc-900"
+              className="h-8 w-8 border-border bg-card"
               onClick={() => shiftAnchor(1)}
               aria-label="Next period"
             >
@@ -394,7 +396,7 @@ export function CalendarView({
             </Button>
           </div>
 
-          <Button size="sm" onClick={() => openCreateModal(anchorDate)}>
+          <Button size="sm" variant="warm" onClick={() => openCreateModal(anchorDate)}>
             <Plus className="mr-1.5 h-4 w-4" />
             New Event
           </Button>
@@ -403,41 +405,41 @@ export function CalendarView({
 
       {/* Conflict Alert Banner */}
       {conflicts.length > 0 && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-start gap-2.5">
-            <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div className="text-xs space-y-0.5">
-              <p className="font-semibold text-amber-200">
+              <p className="font-semibold text-amber-900 dark:text-amber-200">
                 {conflicts.length} schedule conflict
                 {conflicts.length > 1 ? "s" : ""} detected
               </p>
-              <p className="text-amber-300/80">{conflicts[0].message}</p>
+              <p className="text-amber-800 dark:text-amber-300/80">{conflicts[0].message}</p>
             </div>
           </div>
-          <Badge className="bg-amber-500/20 text-amber-200 border border-amber-500/40 w-fit">
+          <Badge className="bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-500/40 w-fit">
             Drag events or click to reschedule
           </Badge>
         </div>
       )}
 
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-medium text-zinc-200">{headerTitle}</h2>
-        <span className="text-xs text-zinc-500">
+        <h2 className="text-base font-semibold text-foreground">{headerTitle}</h2>
+        <span className="text-xs text-muted-foreground">
           Tip: Drag any event onto another day cell to reschedule
         </span>
       </div>
 
       {/* DAILY VIEW */}
       {view === "daily" && (
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-card shadow-xs">
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="text-sm text-zinc-300">
+            <CardTitle className="text-sm text-muted-foreground">
               Agenda for {headerTitle}
             </CardTitle>
             <Button
               size="sm"
-              variant="outline"
-              className="border-zinc-800 text-xs"
+              variant="secondary"
+              className="text-xs"
               onClick={() => openCreateModal(anchorDate)}
             >
               + Add block
@@ -446,7 +448,7 @@ export function CalendarView({
           <CardContent className="space-y-3">
             {parsedEvents.filter((e) => sameLocalDay(e.startDate, anchorDate))
               .length === 0 ? (
-              <p className="text-sm text-zinc-500 py-8 text-center">
+              <p className="text-sm text-muted-foreground py-8 text-center">
                 No scheduled events on this day.
               </p>
             ) : (
@@ -459,15 +461,15 @@ export function CalendarView({
                       key={ev.id}
                       type="button"
                       onClick={() => openEditModal(ev)}
-                      className={`w-full text-left rounded-lg border p-3.5 transition hover:border-zinc-600 ${
+                      className={`w-full text-left rounded-lg border p-3.5 transition hover:border-sky-300 dark:hover:border-sky-500/50 ${
                         hasConflict
-                          ? "border-amber-500/50 bg-amber-500/5"
-                          : "border-zinc-800 bg-zinc-950/70"
+                          ? "border-amber-300 bg-amber-50/70 dark:border-amber-500/50 dark:bg-amber-500/10"
+                          : "border-border bg-muted/40"
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="font-medium text-zinc-100">
+                          <span className="font-medium text-foreground">
                             {ev.title}
                           </span>
                           <Badge
@@ -477,12 +479,12 @@ export function CalendarView({
                             {ev.category}
                           </Badge>
                           {hasConflict && (
-                            <Badge className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px]">
+                            <Badge className="bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40 text-[10px]">
                               Conflict
                             </Badge>
                           )}
                         </div>
-                        <span className="text-xs font-mono text-zinc-400">
+                        <span className="text-xs font-mono text-muted-foreground">
                           {ev.startDate.toLocaleTimeString("en-US", {
                             hour: "numeric",
                             minute: "2-digit",
@@ -494,16 +496,16 @@ export function CalendarView({
                           })}
                         </span>
                       </div>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                         {ev.locationName && (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3.5 w-3.5" />
+                            <MapPin className="h-3.5 w-3.5 text-orange-500 dark:text-orange-400" />
                             {ev.locationName}
                           </span>
                         )}
                         {ev.estimatedTravelMinutes > 0 && (
                           <span className="inline-flex items-center gap-1">
-                            <Navigation className="h-3 w-3" />
+                            <Navigation className="h-3 w-3 text-sky-600 dark:text-sky-400" />
                             {ev.estimatedTravelMinutes}m commute
                           </span>
                         )}
@@ -529,20 +531,20 @@ export function CalendarView({
                 key={day.toISOString()}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => handleDropOnDay(day)}
-                className={`min-h-64 rounded-xl border p-2.5 flex flex-col gap-2 ${
+                className={`min-h-64 rounded-xl border p-2.5 flex flex-col gap-2 shadow-2xs ${
                   isToday
-                    ? "border-sky-500/40 bg-sky-500/5"
-                    : "border-zinc-800 bg-zinc-900/50"
+                    ? "border-sky-300 bg-sky-50/70 dark:border-sky-500/40 dark:bg-sky-500/10"
+                    : "border-border bg-card"
                 }`}
               >
-                <div className="flex items-center justify-between pb-1 border-b border-zinc-800/80">
+                <div className="flex items-center justify-between pb-1 border-b border-border/70">
                   <div>
-                    <p className="text-[11px] uppercase text-zinc-500">
+                    <p className="text-[11px] uppercase text-muted-foreground">
                       {day.toLocaleDateString("en-US", { weekday: "short" })}
                     </p>
                     <p
                       className={`text-sm font-semibold ${
-                        isToday ? "text-sky-300" : "text-zinc-200"
+                        isToday ? "text-sky-700 dark:text-sky-300" : "text-foreground"
                       }`}
                     >
                       {day.getDate()}
@@ -551,7 +553,7 @@ export function CalendarView({
                   <button
                     type="button"
                     onClick={() => openCreateModal(day)}
-                    className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-200"
+                    className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-slate-800 flex items-center justify-center text-muted-foreground hover:text-sky-700 dark:hover:text-sky-300"
                     title="Add event to this day"
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -567,16 +569,16 @@ export function CalendarView({
                         draggable
                         onDragStart={() => setDragEventId(ev.id)}
                         onClick={() => openEditModal(ev)}
-                        className={`cursor-pointer rounded-md border p-2 text-xs transition hover:brightness-110 ${
+                        className={`cursor-pointer rounded-md border p-2 text-xs transition hover:shadow-xs ${
                           CATEGORY_COLORS[ev.category]
-                        } ${hasConflict ? "ring-1 ring-amber-400" : ""}`}
+                        } ${hasConflict ? "ring-1 ring-amber-500" : ""}`}
                       >
                         <div className="flex items-center justify-between gap-1">
                           <span className="font-medium truncate">
                             {ev.title}
                           </span>
                           {hasConflict && (
-                            <AlertTriangle className="h-3 w-3 text-amber-300 shrink-0" />
+                            <AlertTriangle className="h-3 w-3 text-amber-600 dark:text-amber-300 shrink-0" />
                           )}
                         </div>
                         <p className="text-[10px] opacity-80 mt-0.5 flex items-center gap-1">
@@ -602,7 +604,7 @@ export function CalendarView({
           {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((wd) => (
             <div
               key={wd}
-              className="text-center text-xs font-medium text-zinc-500 py-1"
+              className="text-center text-xs font-medium text-muted-foreground py-1"
             >
               {wd}
             </div>
@@ -620,16 +622,16 @@ export function CalendarView({
                 onDrop={() => handleDropOnDay(day)}
                 className={`min-h-24 rounded-lg border p-1.5 flex flex-col gap-1 ${
                   isToday
-                    ? "border-sky-500/40 bg-sky-500/5"
+                    ? "border-sky-300 bg-sky-50/70 dark:border-sky-500/40 dark:bg-sky-500/10"
                     : inMonth
-                      ? "border-zinc-800 bg-zinc-900/50"
-                      : "border-zinc-900 bg-zinc-950/50 opacity-55"
+                      ? "border-border bg-card"
+                      : "border-border/50 bg-muted/40 opacity-55"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
                     className={`text-xs font-medium ${
-                      isToday ? "text-sky-300" : "text-zinc-300"
+                      isToday ? "text-sky-700 dark:text-sky-300 font-bold" : "text-foreground"
                     }`}
                   >
                     {day.getDate()}
@@ -637,7 +639,7 @@ export function CalendarView({
                   <button
                     type="button"
                     onClick={() => openCreateModal(day)}
-                    className="text-zinc-500 hover:text-zinc-200 text-xs px-1"
+                    className="text-muted-foreground hover:text-sky-700 dark:hover:text-sky-300 text-xs px-1"
                   >
                     +
                   </button>
@@ -657,7 +659,7 @@ export function CalendarView({
                   </button>
                 ))}
                 {dayEvents.length > 3 && (
-                  <span className="text-[10px] text-zinc-500 px-1">
+                  <span className="text-[10px] text-muted-foreground px-1">
                     +{dayEvents.length - 3} more
                   </span>
                 )}
@@ -669,7 +671,7 @@ export function CalendarView({
 
       {/* Create / Edit Modal with Live Conflict Preview */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="sm:max-w-lg border-zinc-800 bg-zinc-950 text-zinc-100">
+        <DialogContent className="sm:max-w-lg border-border bg-card text-foreground">
           <DialogHeader>
             <DialogTitle>
               {editingId ? "Edit Schedule Event" : "New Schedule Event"}
@@ -681,13 +683,13 @@ export function CalendarView({
           </DialogHeader>
 
           {livePreviewConflicts.length > 0 && (
-            <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 space-y-1">
-              <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
-                <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />
+            <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/10 p-3 space-y-1">
+              <div className="flex items-center gap-2 text-xs font-semibold text-amber-900 dark:text-amber-200">
+                <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 Live Conflict Warning ({livePreviewConflicts.length})
               </div>
               {livePreviewConflicts.map((c) => (
-                <p key={c.id} className="text-xs text-amber-300/90">
+                <p key={c.id} className="text-xs text-amber-800 dark:text-amber-300/90">
                   • {c.message}
                 </p>
               ))}
@@ -695,7 +697,7 @@ export function CalendarView({
           )}
 
           {formError && (
-            <div className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+            <div className="rounded-md border border-rose-200 bg-rose-50 dark:border-rose-500/40 dark:bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
               {formError}
             </div>
           )}
@@ -709,7 +711,6 @@ export function CalendarView({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Architecture sync or dentist visit"
                 required
-                className="bg-zinc-900 border-zinc-800"
               />
             </div>
 
@@ -720,10 +721,10 @@ export function CalendarView({
                   value={category}
                   onValueChange={(v) => setCategory(v as ScheduleCategory)}
                 >
-                  <SelectTrigger className="bg-zinc-900 border-zinc-800">
+                  <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-zinc-950 border-zinc-800">
+                  <SelectContent>
                     {Object.keys(CATEGORY_COLORS).map((cat) => (
                       <SelectItem key={cat} value={cat}>
                         {cat}
@@ -739,7 +740,6 @@ export function CalendarView({
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
                   placeholder="HQ Studio B"
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
             </div>
@@ -753,7 +753,6 @@ export function CalendarView({
                   value={startInput}
                   onChange={(e) => setStartInput(e.target.value)}
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <div className="space-y-1.5">
@@ -764,7 +763,6 @@ export function CalendarView({
                   value={endInput}
                   onChange={(e) => setEndInput(e.target.value)}
                   required
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
             </div>
@@ -778,7 +776,6 @@ export function CalendarView({
                   min={0}
                   value={travelMinutes}
                   onChange={(e) => setTravelMinutes(e.target.value)}
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
               <div className="space-y-1.5">
@@ -789,7 +786,6 @@ export function CalendarView({
                   min={0}
                   value={reminderMinutes}
                   onChange={(e) => setReminderMinutes(e.target.value)}
-                  className="bg-zinc-900 border-zinc-800"
                 />
               </div>
             </div>
@@ -801,7 +797,6 @@ export function CalendarView({
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="bg-zinc-900 border-zinc-800"
               />
             </div>
 

@@ -10,6 +10,7 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
+import { useTheme } from "@/components/theme-provider";
 
 export interface BudgetComparisonPoint {
   category: string;
@@ -18,36 +19,40 @@ export interface BudgetComparisonPoint {
 }
 
 export function FinanceChart({ data }: { data: BudgetComparisonPoint[] }) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#334155" : "#e2e8f0"} vertical={false} />
           <XAxis
             dataKey="category"
-            stroke="#71717a"
+            stroke={isDark ? "#94a3b8" : "#64748b"}
             fontSize={11}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
-            stroke="#71717a"
+            stroke={isDark ? "#94a3b8" : "#64748b"}
             fontSize={12}
             tickLine={false}
             axisLine={false}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#09090b",
-              borderColor: "#27272a",
-              borderRadius: "8px",
-              color: "#f4f4f5",
+              backgroundColor: isDark ? "#0f172a" : "#ffffff",
+              borderColor: isDark ? "#334155" : "#e2e8f0",
+              borderRadius: "10px",
+              color: isDark ? "#f8fafc" : "#0f172a",
               fontSize: "12px",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
             }}
           />
           <Legend wrapperStyle={{ fontSize: "12px" }} />
-          <Bar dataKey="spent" name="Spent ($)" fill="#60a5fa" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="limit" name="Monthly Limit ($)" fill="#3f3f46" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="spent" name="Spent ($)" fill={isDark ? "#2dd4bf" : "#0d9488"} radius={[6, 6, 0, 0]} />
+          <Bar dataKey="limit" name="Monthly Limit ($)" fill={isDark ? "#475569" : "#cbd5e1"} radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
